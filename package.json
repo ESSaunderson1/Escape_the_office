@@ -7,6 +7,7 @@
     "test": "playwright test",
     "test:report": "playwright show-report",
     "page": "node scripts/build-accessibility-page.js",
+    "build": "node scripts/build-dist.js",
     "postinstall": "node scripts/build-accessibility-page.js",
     "preview": "npm run test && npm run page"
   },
@@ -15,7 +16,8 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "dfe-frontend": "^2.0.1"
+    "dfe-frontend": "^2.0.1",
+    "govuk-frontend": "^5.14.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

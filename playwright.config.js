@@ -12,7 +12,7 @@ module.exports = defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   // Playwright starts this server before the tests and stops it afterwards
   webServer: {
-    command: `npx.cmd http-server . -p ${PORT} -c-1 --silent`,
+    command: `${process.platform === "win32" ? "npx.cmd" : "npx"} http-server . -p ${PORT} -c-1 --silent`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: true,
   },
