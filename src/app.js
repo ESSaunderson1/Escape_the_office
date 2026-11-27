@@ -10,8 +10,10 @@ function el(tag, className, text) {
   return node;
 }
 
+const START_ID = "start";
+
 function currentStepId() {
-  return location.hash.slice(1) || game.startStepId;
+  return location.hash.slice(1) || START_ID;
 }
 
 // Our own position in the browser history, so we know when Forward is possible
@@ -45,10 +47,10 @@ function renderEnding(ending) {
   button.dataset.module = "govuk-button";
   button.addEventListener("click", () => {
     arrivalFeedback = null;
-    goTo(game.startStepId);
+    goTo(START_ID);
   });
 
-  gameEl.replaceChildren(heading, feedbackRegion(), el("p", "govuk-body-l", ending.laptopPrompt), button);
+  gameEl.replaceChildren(heading, feedbackRegion(), el("p", "govuk-body", ending.laptopPrompt), button);
   setFeedback(arrivalFeedback);
 }
 
@@ -90,7 +92,7 @@ function renderBackLink(stepId) {
   slot.replaceChildren();
   const ending = game.endings[stepId];
   const allowed = ending ? ending.allowBack : game.rules.allowBackForwardOnActiveSteps;
-  if (position === 0 || !allowed) return;
+  if (position === 0 || !allowed || stepId === START_ID) return;
   const link = el("a", "govuk-back-link", "Back");
   link.href = "#";
   link.addEventListener("click", (event) => {
@@ -100,7 +102,33 @@ function renderBackLink(stepId) {
   slot.append(link);
 }
 
+function renderStart() {
+  const heading = el("h1", "govuk-heading-xl", game.gameTitle);
+  heading.id = "step-title";
+  heading.tabIndex = -1;
+
+  const button = el("button", "govuk-button govuk-button--start", game.start.buttonLabel);
+  button.classList.add("govuk-!-margin-top-4");
+  button.type = "button";
+  button.insertAdjacentHTML(
+    "beforeend",
+    '<svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/></svg>'
+  );
+  button.addEventListener("click", () => goTo(game.startStepId));
+
+  gameEl.replaceChildren(
+    heading,
+    el("p", "govuk-body", game.start.intro),
+    el("p", "govuk-body govuk-!-font-weight-bold", game.start.question),
+    button
+  );
+}
+
 function renderStep(stepId) {
+  if (stepId === START_ID) {
+    renderStart();
+    return;
+  }
   const ending = game.endings[stepId];
   if (ending) {
     renderEnding(ending);
@@ -116,7 +144,7 @@ function renderStep(stepId) {
   heading.id = "step-title";
   heading.tabIndex = -1;
 
-  const prompt = el("p", "govuk-body-l", step.laptopPrompt);
+  const prompt = el("p", "govuk-body", step.laptopPrompt);
 
   const form = el("form");
   form.noValidate = true;

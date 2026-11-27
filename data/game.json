@@ -9,12 +9,20 @@
     "safetyNote": "Everyone in the building – including the security team downstairs – is safe with access to toilets, food, and water."
   },
   "startStepId": "step_1",
+  "start": {
+    "intro": "The office lights go out. Downstairs, the security team is safe behind locked doors with full facilities. Every other laptop displays \"You have been hacked\", while yours alone reads \"You have been selected.\"",
+    "question": "Are you up for the challenge?",
+    "buttonLabel": "Start"
+  },
   "steps": {
     "step_1": {
       "id": "step_1",
       "stepNumber": 1,
-      "title": "The Targeted Laptop & White-Hat Clue",
-      "laptopPrompt": "The office lights go out. Downstairs, the security team is safe behind locked doors with full facilities. Every other laptop displays \"You have been hacked\", while yours alone reads \"You have been selected.\" A white-hat hacker note explains they are exposing everyday cyber, security, and accessibility slip-ups, and tells you to check what changed right after you accidentally clicked the link instead of hitting report.",
+      "title": "The Targeted Laptop",
+      "laptopPrompt": "Why me? You think to yourself as you watch the mysterious figure head down the stairs.",
+      "hint": [
+        "A white-hat hacker note explains they are exposing everyday cyber, security, and accessibility slip-ups, and tells you to check what changed right after you accidentally clicked the link instead of hitting report."
+      ],
       "options": [
         {
           "id": "s1_opt_1",

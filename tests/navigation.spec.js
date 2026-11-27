@@ -1,23 +1,22 @@
 const { test, expect } = require("@playwright/test");
 const { expectNoViolations } = require("./helpers/axe");
-
-async function choose(page, text) {
-  await page.getByRole("radio", { name: text }).check();
-  await page.getByRole("button", { name: "Continue" }).click();
-}
+const { startGame, choose } = require("./helpers/game");
 
 async function reachStep3(page) {
-  await page.goto("/");
+  await startGame(page);
   await choose(page, /Inspect what triggered/);
   await choose(page, /Use the unattended ID badge/);
   await expect(page).toHaveURL(/#step_3$/);
 }
 
 test.describe("Back and Forward", () => {
-  test("no Back link or Forward option on the first step", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("link", { name: "Back" })).toHaveCount(0);
+  test("step 1 has a Back link to the start page and no Forward option", async ({ page }) => {
+    await startGame(page);
     await expect(page.getByRole("radio", { name: /Go forward/ })).toHaveCount(0);
+    await page.getByRole("link", { name: "Back" }).click();
+    await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+    await expect(page.locator("#step-title")).toBeFocused();
+    await expect(page.getByRole("link", { name: "Back" })).toHaveCount(0);
   });
 
   test("Back link goes back one step at a time, twice goes back two", async ({ page }) => {
@@ -26,8 +25,7 @@ test.describe("Back and Forward", () => {
     await expect(page).toHaveURL(/#step_2$/);
     await expect(page.locator("#step-title")).toBeFocused();
     await page.getByRole("link", { name: "Back" }).click();
-    await expect(page).toHaveURL(/localhost:8765\/$/);
-    await expect(page.getByRole("link", { name: "Back" })).toHaveCount(0);
+    await expect(page).toHaveURL(/#step_1$/);
   });
 
   test("the browser Back button behaves the same as the Back link", async ({ page }) => {
@@ -35,15 +33,15 @@ test.describe("Back and Forward", () => {
     await page.goBack();
     await expect(page).toHaveURL(/#step_2$/);
     await page.goBack();
-    await expect(page).toHaveURL(/localhost:8765\/$/);
-    await expect(page.locator("#step-title")).toHaveText("The Targeted Laptop & White-Hat Clue");
+    await expect(page).toHaveURL(/#step_1$/);
+    await expect(page.locator("#step-title")).toHaveText("The Targeted Laptop");
   });
 
   test("Forward appears only as an option after going back and replays the path", async ({ page }) => {
     await reachStep3(page);
     await expect(page.getByRole("radio", { name: /Go forward/ })).toHaveCount(0);
     await page.getByRole("link", { name: "Back" }).click();
-    const forward = page.getByRole("radio", { name: /Go forward to "The Targeted Laptop|Go forward to "/ });
+    const forward = page.getByRole("radio", { name: /Go forward to "/ });
     await expect(forward).toHaveCount(1);
     await expect(page.getByRole("radio")).toHaveCount(4);
     await expectNoViolations(page);
@@ -66,16 +64,16 @@ test.describe("Back and Forward", () => {
   });
 
   test("a retry does not add a history entry", async ({ page }) => {
-    await page.goto("/");
+    await startGame(page);
     await choose(page, /Post in the team chat/);
     await choose(page, /Inspect what triggered/);
     await page.goBack();
-    await expect(page).toHaveURL(/\/#?step_1$|\/$/);
-    await expect(page.locator("#step-title")).toHaveText("The Targeted Laptop & White-Hat Clue");
+    await expect(page).toHaveURL(/#step_1$/);
+    await expect(page.locator("#step-title")).toHaveText("The Targeted Laptop");
   });
 
   test("terminal loss hides the Back link", async ({ page }) => {
-    await page.goto("/");
+    await startGame(page);
     await choose(page, /Pull the power/);
     await expect(page).toHaveURL(/#step_terminal_loss$/);
     await expect(page.getByRole("link", { name: "Back" })).toHaveCount(0);

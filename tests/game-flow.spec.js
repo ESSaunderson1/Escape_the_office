@@ -1,0 +1,46 @@
+const { test, expect } = require("@playwright/test");
+const { expectNoViolations } = require("./helpers/axe");
+const { startGame, choose } = require("./helpers/game");
+
+const steps = [
+  { good: /Inspect what triggered/, bad: /Pull the power/ },
+  { good: /Use the unattended ID badge/, bad: /Force or jam/ },
+  { good: /Enter "10-10-74"/, bad: /Pry open the lift/ },
+  { good: /Switch the display to high contrast/, bad: /Let go of the handrail/ },
+  { good: /Submit accurate risk reporting/, bad: /Force-override/ },
+  { good: /Ask the person to turn their badge around/, bad: /Accept the backwards badge/ },
+];
+
+test.describe("Whole game", () => {
+  test("playing every correct answer reaches the win ending", async ({ page }) => {
+    await startGame(page);
+    for (const step of steps) {
+      await expectNoViolations(page);
+      await choose(page, step.good);
+    }
+    await expect(page).toHaveURL(/#step_win$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Escape Room Complete: Systems Restored"
+    );
+    await expect(page.getByRole("radio")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Back" })).toBeVisible();
+    await expect(page.locator("#safety-note")).toBeVisible();
+    await expectNoViolations(page);
+
+    await page.getByRole("button", { name: "Start from the beginning" }).click();
+    await expect(page).toHaveURL(/#start$/);
+    await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+  });
+
+  for (const [index, step] of steps.entries()) {
+    test(`a terminal loss on step ${index + 1} ends the exercise with no Back link`, async ({ page }) => {
+      await startGame(page);
+      for (const earlier of steps.slice(0, index)) await choose(page, earlier.good);
+      await choose(page, step.bad);
+      await expect(page).toHaveURL(/#step_terminal_loss$/);
+      await expect(page.getByRole("link", { name: "Back" })).toHaveCount(0);
+      await expect(page.getByRole("status")).toContainText("Terminal loss");
+      await expect(page.locator("#safety-note")).toBeVisible();
+    });
+  }
+});

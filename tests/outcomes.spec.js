@@ -1,25 +1,18 @@
 const { test, expect } = require("@playwright/test");
 const { expectNoViolations } = require("./helpers/axe");
-
-async function choose(page, text) {
-  await page.getByRole("radio", { name: text }).check();
-  await page.getByRole("button", { name: "Continue" }).click();
-}
+const { startGame, choose } = require("./helpers/game");
 
 test.describe("Step outcomes", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("#step-title")).toBeVisible();
+    await startGame(page);
   });
 
   test("retry shows feedback, clears the selection and stays on the step", async ({ page }) => {
     await choose(page, /Post in the team chat/);
     await expect(page.getByRole("status")).toContainText("Wrong option");
     await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
-    await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "The Targeted Laptop & White-Hat Clue"
-    );
+    await expect(page).toHaveURL(/#step_1$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Targeted Laptop");
     await expectNoViolations(page);
   });
 
@@ -41,7 +34,7 @@ test.describe("Step outcomes", () => {
     await expectNoViolations(page);
 
     await page.getByRole("button", { name: "Start from the beginning" }).click();
-    await expect(page).toHaveURL(/#step_1$/);
-    await expect(page.getByRole("radio")).toHaveCount(3);
+    await expect(page).toHaveURL(/#start$/);
+    await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
   });
 });

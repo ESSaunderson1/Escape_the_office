@@ -1,24 +1,51 @@
 const { test, expect } = require("@playwright/test");
 const { expectNoViolations } = require("./helpers/axe");
+const { startGame } = require("./helpers/game");
 
-test.describe("Start screen", () => {
+test.describe("Start page", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#step-title")).toBeVisible();
   });
 
-  test("shows the game title in the service bar and tab title", async ({ page }) => {
+  test("shows the game title in the heading, service bar and tab title", async ({ page }) => {
     const title = "Selected: Cyber & Accessibility Escape Room";
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
     await expect(page.locator("#service-name")).toHaveText(title);
     await expect(page).toHaveTitle(title);
   });
 
-  test("shows step 1 with three radio options and the safety note", async ({ page }) => {
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "The Targeted Laptop & White-Hat Clue"
-    );
+  test("shows the introduction, the challenge question and a Start button", async ({ page }) => {
+    await expect(page.getByText("The office lights go out.")).toBeVisible();
+    await expect(page.getByText("Are you up for the challenge?")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Start" })).toHaveClass(/govuk-button--start/);
+    await expect(page.getByRole("radio")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Back" })).toHaveCount(0);
+    await expect(page.locator("#safety-note")).toBeVisible();
+  });
+
+  test("the Start button works by keyboard", async ({ page }) => {
+    await page.getByRole("button", { name: "Start" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#step_1$/);
+    await expect(page.locator("#step-title")).toBeFocused();
+  });
+
+  test("has no WCAG 2.2 AA violations", async ({ page }) => {
+    await expectNoViolations(page);
+  });
+});
+
+test.describe("Step 1", () => {
+  test.beforeEach(async ({ page }) => {
+    await startGame(page);
+  });
+
+  test("shows the step with three radio options, Back link and the safety note", async ({ page }) => {
+    await expect(page.getByText("Why me? You think to yourself")).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Make a selection" })).toBeVisible();
     await expect(page.getByRole("radio")).toHaveCount(3);
+    await expect(page.getByRole("link", { name: "Back" })).toBeVisible();
     await expect(page.locator("#safety-note")).toContainText(
       "building – including the security team downstairs – is safe"
     );
