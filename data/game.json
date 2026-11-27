@@ -1,0 +1,216 @@
+{
+  "gameTitle": "Selected: Cyber & Accessibility Escape Room",
+  "brand": "education.gov.uk",
+  "rules": {
+    "visuals": "text-and-code-only",
+    "optionsPerStep": 3,
+    "allowBackForwardOnActiveSteps": true,
+    "allowBackForwardOnTerminalLoss": false,
+    "safetyNote": "Everyone in the building—including the security team downstairs—is safe with access to toilets, food, and water."
+  },
+  "startStepId": "step_1",
+  "steps": {
+    "step_1": {
+      "id": "step_1",
+      "stepNumber": 1,
+      "title": "The Targeted Laptop & White-Hat Clue",
+      "laptopPrompt": "The office lights go out. Downstairs, the security team is safe behind locked doors with full facilities. Every other laptop displays \"You have been hacked\", while yours alone reads \"You have been selected.\" A white-hat hacker note explains they are exposing everyday cyber, security, and accessibility slip-ups, and tells you to check what changed right after you accidentally clicked the link instead of hitting report.",
+      "options": [
+        {
+          "id": "s1_opt_1",
+          "label": "Inspect what triggered right after the accidental click (such as a recent browser extension, download, or local script prompt) to read the next instruction.",
+          "outcome": "advance",
+          "nextStepId": "step_2",
+          "feedback": "You spot the white-hat prompt right after the click. Your next instruction appears: head toward the lifts, starting with the access-control door."
+        },
+        {
+          "id": "s1_opt_2",
+          "label": "Post in the team chat asking who tripped the alarm.",
+          "outcome": "retry",
+          "nextStepId": null,
+          "feedback": "Wrong option: messaging the chat creates noise and wastes precious time without revealing why your laptop is different. Go back and try another option."
+        },
+        {
+          "id": "s1_opt_3",
+          "label": "Pull the power or wipe the machine immediately before reading the prompt.",
+          "outcome": "terminal_loss",
+          "nextStepId": "step_terminal_loss",
+          "feedback": "Terminal loss: wiping or cutting power before reading the prompt severs the white-hat clue and locks you out of the exercise. You can only start from the beginning."
+        }
+      ]
+    },
+    "step_2": {
+      "id": "step_2",
+      "stepNumber": 2,
+      "title": "The Access-Control Door & Unattended Badge",
+      "laptopPrompt": "Carrying your laptop, you reach the access-control door between your area and the lifts. Your screen flags a classic physical security slip-up: an ID badge has been left unattended on a nearby desk.",
+      "options": [
+        {
+          "id": "s2_opt_1",
+          "label": "Use the unattended ID badge left on the desk to open the access-control door, noting the risk of leaving credentials unguarded.",
+          "outcome": "advance",
+          "nextStepId": "step_3",
+          "feedback": "The badge clears the reader and the door clicks open—a clear reminder of why badges shouldn't be left on desks. You reach the lift lobby."
+        },
+        {
+          "id": "s2_opt_2",
+          "label": "Search your own pockets and bag first to see if your own badge works.",
+          "outcome": "retry",
+          "nextStepId": null,
+          "feedback": "Wrong option: your own badge doesn't clear this door right now. Go back and reconsider what you spotted."
+        },
+        {
+          "id": "s2_opt_3",
+          "label": "Force or jam the access-control lock to pry the door open.",
+          "outcome": "terminal_loss",
+          "nextStepId": "step_terminal_loss",
+          "feedback": "Terminal loss: forcing the lock trips a physical security lockdown and ends your run. You can only start from the beginning."
+        }
+      ]
+    },
+    "step_3": {
+      "id": "step_3",
+      "stepNumber": 3,
+      "title": "Lift Keypad & Exposed C# Code",
+      "laptopPrompt": "At the lifts, the call buttons are unresponsive. A pop-up opens on your laptop displaying a C# snippet leaked from a public repository of a digital service, pointing to a hardcoded fallback code tied to the current Education Secretary's birthday (10-10-74).",
+      "codeBlock": {
+        "language": "csharp",
+        "code": "// TODO: Remove before release - leaked in public repo commit #4092\n// Fallback lift override pin uses SecEd birthday (DD-MM-YY) -> \"10-10-74\"\npublic static string GetLiftOverrideCode(DateTime secEdDob)\n{\n    return secEdDob.ToString(\"dd-MM-yy\");\n}"
+      },
+      "options": [
+        {
+          "id": "s3_opt_1",
+          "label": "Enter \"10-10-74\" into the lift keypad to wake up the lift buttons.",
+          "outcome": "advance",
+          "nextStepId": "step_4",
+          "feedback": "The lift buttons light up and accept the override code—proving how risky hardcoded secrets in public repositories can be. You head to the lower ground floor."
+        },
+        {
+          "id": "s3_opt_2",
+          "label": "Try a generic guess like \"1234\" or \"0000\" on the keypad.",
+          "outcome": "retry",
+          "nextStepId": null,
+          "feedback": "Wrong option: the keypad rejects the guess and the buttons stay dead. Go back and check the clue on your laptop."
+        },
+        {
+          "id": "s3_opt_3",
+          "label": "Pry open the lift control panel or pull emergency power breakers.",
+          "outcome": "terminal_loss",
+          "nextStepId": "step_terminal_loss",
+          "feedback": "Terminal loss: tampering with the lift controls triggers a fault lock and ends the attempt. You can only start from the beginning."
+        }
+      ]
+    },
+    "step_4": {
+      "id": "step_4",
+      "stepNumber": 4,
+      "title": "Pitch-Black Lower Ground Floor & Screen Contrast",
+      "laptopPrompt": "The lift arrives on the pitch-black lower ground floor. Keeping one hand on the wall handrail to stay steady, you look at your laptop—but the screen message has poor colour contrast (failing WCAG 2.2 AA) and is barely legible in the dark.",
+      "lowContrastChallenge": {
+        "wcagCriterion": "1.4.3 Contrast (Minimum) - WCAG 2.2 AA",
+        "faintMessage": "Follow the handrail past the pillar to locate the vending machine and log the risk report."
+      },
+      "options": [
+        {
+          "id": "s4_opt_1",
+          "label": "Switch the display to high contrast so the faint text is clearly readable, then follow the prompt along the handrail to the vending machine.",
+          "outcome": "advance",
+          "nextStepId": "step_5",
+          "feedback": "Fixing the colour contrast makes the instructions immediately clear, and keeping your hand on the handrail guides you safely to the vending machine."
+        },
+        {
+          "id": "s4_opt_2",
+          "label": "Squint at the low-contrast text and guess the directions without fixing contrast.",
+          "outcome": "retry",
+          "nextStepId": null,
+          "feedback": "Wrong option: straining to read low-contrast text leads to a misread turn and no vending machine in sight. Go back and address the contrast issue."
+        },
+        {
+          "id": "s4_opt_3",
+          "label": "Let go of the handrail and walk blindly across the dark floor staring only at the screen.",
+          "outcome": "terminal_loss",
+          "nextStepId": "step_terminal_loss",
+          "feedback": "Terminal loss: losing your physical reference in the pitch-black room triggers a safety sensor fault. You can only start from the beginning."
+        }
+      ]
+    },
+    "step_5": {
+      "id": "step_5",
+      "stepNumber": 5,
+      "title": "Risk Reporting & The Boss's Black Coffee",
+      "laptopPrompt": "At the vending machine, your laptop asks you to submit accurate risk reporting before dispensing the boss's order—black coffee—covering the cyber, security, and accessibility issues found so far.",
+      "options": [
+        {
+          "id": "s5_opt_1",
+          "label": "Submit accurate risk reporting covering the security and accessibility findings and select black coffee.",
+          "outcome": "advance",
+          "nextStepId": "step_6",
+          "feedback": "Your accurate risk report is logged and the vending machine dispenses a hot black coffee. You're ready for the final handover."
+        },
+        {
+          "id": "s5_opt_2",
+          "label": "Submit a vague one-line note or select a latte/tea instead of black coffee.",
+          "outcome": "retry",
+          "nextStepId": null,
+          "feedback": "Wrong option: the order doesn't go through due to incomplete risk reporting or the wrong drink selection. Go back and fix it."
+        },
+        {
+          "id": "s5_opt_3",
+          "label": "Force-override the dispenser or enter false risk data to speed things up.",
+          "outcome": "terminal_loss",
+          "nextStepId": "step_terminal_loss",
+          "feedback": "Terminal loss: bypassing or falsifying risk reporting triggers a compliance lockout. You can only start from the beginning."
+        }
+      ]
+    },
+    "step_6": {
+      "id": "step_6",
+      "stepNumber": 6,
+      "title": "The Backwards Badge & The CDTO",
+      "laptopPrompt": "By the vending machine, a figure steps forward wearing a badge flipped backwards so you can't see the front. You hold the black coffee and your risk report—and discover this is the Chief Digital & Technology Officer (CDTO), who holds the master key to free the security team and reset all systems.",
+      "options": [
+        {
+          "id": "s6_opt_1",
+          "label": "Ask the person to turn their badge around so you can verify it, then serve the black coffee and share your risk report so the CDTO can use the master key.",
+          "outcome": "advance",
+          "nextStepId": "step_win",
+          "feedback": "Once verified, the CDTO takes the black coffee and your risk findings, uses the master key to release the security team, and resets all building and IT systems."
+        },
+        {
+          "id": "s6_opt_2",
+          "label": "Offer the wrong drink or hold back your risk report.",
+          "outcome": "retry",
+          "nextStepId": null,
+          "feedback": "Wrong option: the CDTO holds off until the black coffee and complete risk findings are provided. Go back and try again."
+        },
+        {
+          "id": "s6_opt_3",
+          "label": "Accept the backwards badge without asking to see it and hand over sensitive access details blindly.",
+          "outcome": "terminal_loss",
+          "nextStepId": "step_terminal_loss",
+          "feedback": "Terminal loss: accepting an unverified backwards badge and handing over sensitive details fails the security check. You can only start from the beginning."
+        }
+      ]
+    }
+  },
+  "endings": {
+    "step_win": {
+      "id": "step_win",
+      "type": "win",
+      "title": "Escape Room Complete: Systems Restored",
+      "laptopPrompt": "With the backwards badge checked, the black coffee served, and your risk report delivered, the CDTO uses the master key to unlock the security team and restore the building and IT systems. Everyone is safe and sound.",
+      "allowBack": true,
+      "allowForward": false,
+      "primaryAction": "Start from the beginning"
+    },
+    "step_terminal_loss": {
+      "id": "step_terminal_loss",
+      "type": "terminal_loss",
+      "title": "Exercise Ended: Start From the Beginning",
+      "laptopPrompt": "This choice triggered a terminal setback in the simulation. Back and forward navigation are locked on this screen—you can only start from the beginning.",
+      "allowBack": false,
+      "allowForward": false,
+      "primaryAction": "Start from the beginning"
+    }
+  }
+}
