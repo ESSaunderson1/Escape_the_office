@@ -1,0 +1,38 @@
+/* DfE services on education.gov.uk must use the Inter typeface, not GDS Transport.
+   GOV.UK Frontend hardcodes the name "GDS Transport", so these faces reuse that
+   name and point at the locally bundled Inter files. This file loads after the
+   GOV.UK CSS, so these definitions take priority. */
+@font-face {
+  font-family: "GDS Transport";
+  font-style: normal;
+  font-weight: 400;
+  src: url("fonts/Inter-Regular.woff2") format("woff2");
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "GDS Transport";
+  font-style: normal;
+  font-weight: 700;
+  src: url("fonts/Inter-Bold.woff2") format("woff2");
+  font-display: fallback;
+}
+
+/* The GOV.UK CSS looks for the crest at /assets/images/, which doesn't exist here,
+   so point both crest references at the local copy */
+.govuk-footer__copyright-logo:before {
+  background-image: url("images/govuk-crest.svg");
+  -webkit-mask-image: url("images/govuk-crest.svg");
+  mask-image: url("images/govuk-crest.svg");
+}
+
+/* DfE logo size, and the black logo shown when the link has focus
+   (from the DfE Header (Rebrand) guidance) */
+.govuk-header__link .govuk-header__logotype {
+  height: 30px;
+}
+
+.govuk-header__link:focus .govuk-header__logotype {
+  content: url("images/department-for-education_black.png");
+  height: 30px;
+}
