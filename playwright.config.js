@@ -4,7 +4,7 @@ const PORT = 8765;
 
 module.exports = defineConfig({
   testDir: "./tests",
-  reporter: [["list"], ["html", { open: "never" }]],
+  reporter: [["list"], ["html", { open: "never" }], ["./tests/reporters/results-reporter.js"]],
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "retain-on-failure",

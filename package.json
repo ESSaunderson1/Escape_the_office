@@ -5,8 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
-    "test:a11y": "playwright test",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "page": "node scripts/build-accessibility-page.js",
+    "postinstall": "node scripts/build-accessibility-page.js",
+    "preview": "npm run test && npm run page"
   },
   "keywords": [],
   "author": "",

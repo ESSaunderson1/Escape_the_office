@@ -6,7 +6,7 @@
     "optionsPerStep": 3,
     "allowBackForwardOnActiveSteps": true,
     "allowBackForwardOnTerminalLoss": false,
-    "safetyNote": "Everyone in the building—including the security team downstairs—is safe with access to toilets, food, and water."
+    "safetyNote": "Everyone in the building – including the security team downstairs – is safe with access to toilets, food, and water."
   },
   "startStepId": "step_1",
   "steps": {
