@@ -68,7 +68,10 @@ test.describe("Hints", () => {
     for (const answer of advance) {
       await choose(page, answer);
       await page.getByText("Need a hint?").click();
-      await expect(page.getByText("hint text", { exact: true })).toBeVisible();
+      const hint = answer.source.includes("10-10-74") ? "Does this meet WCAG 2.2 AA?" : "hint text";
+      await expect(page.getByText(hint, { exact: true })).toBeVisible();
+      const toggle = page.getByRole("switch");
+      if (await toggle.count()) await toggle.check();
       await expectNoViolations(page);
     }
   });

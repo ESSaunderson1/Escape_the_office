@@ -140,6 +140,30 @@ function codeControl(step) {
   return [caption, pre];
 }
 
+// Step 4: the message fails WCAG 1.4.3 on purpose until the player turns the switch on
+function contrastControl(step) {
+  const challenge = step.lowContrastChallenge;
+  if (!challenge) return [];
+
+  const message = el("p", "govuk-body-l low-contrast-message", challenge.faintMessage);
+  message.id = "low-contrast-message";
+
+  const wrapper = el("div", "contrast-switch");
+  const input = el("input", "contrast-switch__input");
+  input.type = "checkbox";
+  input.id = "high-contrast";
+  input.setAttribute("role", "switch");
+  const track = el("span", "contrast-switch__track");
+  track.setAttribute("aria-hidden", "true");
+  const label = el("label", "govuk-label govuk-!-font-weight-bold", challenge.switchLabel);
+  label.htmlFor = input.id;
+  input.addEventListener("change", () => {
+    message.classList.toggle("is-high-contrast", input.checked);
+  });
+  wrapper.append(input, track, label);
+  return [message, wrapper];
+}
+
 // Native <details>: collapsed by default, Enter/Space toggle it, no script needed
 function hintControl(step) {
   const paragraphs = (step.hint || []).filter((text) => text.trim());
@@ -222,7 +246,7 @@ function renderStep(stepId) {
     choose(options.find((option) => option.id === chosen), form);
   });
 
-  gameEl.replaceChildren(heading, feedbackRegion(), prompt, ...codeControl(step), ...hintControl(step), form);
+  gameEl.replaceChildren(heading, feedbackRegion(), prompt, ...codeControl(step), ...contrastControl(step), ...hintControl(step), form);
   setFeedback(arrivalFeedback);
 }
 

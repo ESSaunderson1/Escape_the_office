@@ -1,0 +1,88 @@
+const { test, expect } = require("@playwright/test");
+const { scan, expectNoViolations } = require("./helpers/axe");
+const { startGame, choose } = require("./helpers/game");
+
+const EXCLUDE = ["step-4-low-contrast-message"];
+
+async function reachStep4(page) {
+  await startGame(page);
+  await choose(page, /Inspect what triggered/);
+  await choose(page, /Use the unattended ID badge/);
+  await choose(page, /Enter "10-10-74"/);
+  await expect(page).toHaveURL(/#step_4$/);
+}
+
+function luminance([r, g, b]) {
+  const [R, G, B] = [r, g, b].map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+}
+
+async function contrastRatio(page) {
+  const [fg, bg] = await page.evaluate(() => {
+    const style = getComputedStyle(document.getElementById("low-contrast-message"));
+    const parse = (value) => value.match(/\d+/g).slice(0, 3).map(Number);
+    return [parse(style.color), parse(style.backgroundColor)];
+  });
+  const [lighter, darker] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+test.describe("Step 4 low-contrast challenge", () => {
+  test.beforeEach(async ({ page }) => {
+    await reachStep4(page);
+  });
+
+  test("shows the faint message and a switch that starts off", async ({ page }) => {
+    await expect(page.locator("#low-contrast-message")).toContainText("Follow the handrail");
+    const toggle = page.getByRole("switch", { name: "Switch display to high contrast" });
+    await expect(toggle).not.toBeChecked();
+  });
+
+  test("before: the faint message is excluded from the contrast rule only, and the rest passes", async ({ page }) => {
+    await expectNoViolations(page, { excludeIds: EXCLUDE });
+  });
+
+  test("honesty check: without the exclusion the message fails colour contrast", async ({ page }) => {
+    const violations = await scan(page);
+    expect(violations.map((v) => v.id)).toEqual(["color-contrast"]);
+    expect(violations[0].nodes.map((n) => n.target.join(" "))).toEqual(["#low-contrast-message"]);
+  });
+
+  test("guard: the faint text stays below 3:1, and high contrast passes 4.5:1", async ({ page }) => {
+    expect(await contrastRatio(page)).toBeLessThan(3);
+    await page.getByRole("switch").check();
+    expect(await contrastRatio(page)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test("the switch works by keyboard and shows a visible focus ring", async ({ page }) => {
+    await page.locator("#step-title").focus();
+    await page.keyboard.press("Tab");
+    const toggle = page.getByRole("switch");
+    await expect(toggle).toBeFocused();
+    await expect(page.locator(".contrast-switch__track")).toHaveCSS("outline-style", "solid");
+    await page.keyboard.press("Space");
+    await expect(toggle).toBeChecked();
+    await page.keyboard.press("Space");
+    await expect(toggle).not.toBeChecked();
+  });
+
+  test("after: with high contrast on, the whole page passes with no exclusion", async ({ page }) => {
+    await page.getByRole("switch").check();
+    await expectNoViolations(page);
+  });
+
+  test("the switch resets to off when you leave and return", async ({ page }) => {
+    await page.getByRole("switch").check();
+    await page.getByRole("link", { name: "Back" }).click();
+    await choose(page, /Enter "10-10-74"/);
+    await expect(page.getByRole("switch")).not.toBeChecked();
+  });
+
+  test("the switch is only on step 4", async ({ page }) => {
+    await page.getByRole("link", { name: "Back" }).click();
+    await expect(page.getByRole("switch")).toHaveCount(0);
+  });
+});

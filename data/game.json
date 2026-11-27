@@ -116,11 +116,12 @@
     "step_4": {
       "id": "step_4",
       "stepNumber": 4,
-      "hint": ["hint text"],
+      "hint": ["Does this meet WCAG 2.2 AA?"],
       "title": "Pitch-Black Lower Ground Floor & Screen Contrast",
       "laptopPrompt": "The lift arrives on the pitch-black lower ground floor. Keeping one hand on the wall handrail to stay steady, you look at your laptop – but the screen message has poor colour contrast (failing WCAG 2.2 AA) and is barely legible in the dark.",
       "lowContrastChallenge": {
         "wcagCriterion": "1.4.3 Contrast (Minimum) - WCAG 2.2 AA",
+        "switchLabel": "Switch display to high contrast",
         "faintMessage": "Follow the handrail past the pillar to locate the vending machine and log the risk report."
       },
       "options": [

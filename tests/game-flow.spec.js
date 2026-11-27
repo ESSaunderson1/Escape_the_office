@@ -15,6 +15,8 @@ test.describe("Whole game", () => {
   test("playing every correct answer reaches the win ending", async ({ page }) => {
     await startGame(page);
     for (const step of steps) {
+      const toggle = page.getByRole("switch");
+      if (await toggle.count()) await toggle.check();
       await expectNoViolations(page);
       await choose(page, step.good);
     }
