@@ -50,7 +50,7 @@
           "label": "Use the unattended ID badge left on the desk to open the access-control door, noting the risk of leaving credentials unguarded.",
           "outcome": "advance",
           "nextStepId": "step_3",
-          "feedback": "The badge clears the reader and the door clicks open—a clear reminder of why badges shouldn't be left on desks. You reach the lift lobby."
+          "feedback": "The badge clears the reader and the door clicks open – a clear reminder of why badges shouldn't be left on desks. You reach the lift lobby."
         },
         {
           "id": "s2_opt_2",
@@ -83,7 +83,7 @@
           "label": "Enter \"10-10-74\" into the lift keypad to wake up the lift buttons.",
           "outcome": "advance",
           "nextStepId": "step_4",
-          "feedback": "The lift buttons light up and accept the override code—proving how risky hardcoded secrets in public repositories can be. You head to the lower ground floor."
+          "feedback": "The lift buttons light up and accept the override code – proving how risky hardcoded secrets in public repositories can be. You head to the lower ground floor."
         },
         {
           "id": "s3_opt_2",
@@ -105,7 +105,7 @@
       "id": "step_4",
       "stepNumber": 4,
       "title": "Pitch-Black Lower Ground Floor & Screen Contrast",
-      "laptopPrompt": "The lift arrives on the pitch-black lower ground floor. Keeping one hand on the wall handrail to stay steady, you look at your laptop—but the screen message has poor colour contrast (failing WCAG 2.2 AA) and is barely legible in the dark.",
+      "laptopPrompt": "The lift arrives on the pitch-black lower ground floor. Keeping one hand on the wall handrail to stay steady, you look at your laptop – but the screen message has poor colour contrast (failing WCAG 2.2 AA) and is barely legible in the dark.",
       "lowContrastChallenge": {
         "wcagCriterion": "1.4.3 Contrast (Minimum) - WCAG 2.2 AA",
         "faintMessage": "Follow the handrail past the pillar to locate the vending machine and log the risk report."
@@ -138,7 +138,7 @@
       "id": "step_5",
       "stepNumber": 5,
       "title": "Risk Reporting & The Boss's Black Coffee",
-      "laptopPrompt": "At the vending machine, your laptop asks you to submit accurate risk reporting before dispensing the boss's order—black coffee—covering the cyber, security, and accessibility issues found so far.",
+      "laptopPrompt": "At the vending machine, your laptop asks you to submit accurate risk reporting before dispensing the boss's order – black coffee – covering the cyber, security, and accessibility issues found so far.",
       "options": [
         {
           "id": "s5_opt_1",
@@ -167,7 +167,7 @@
       "id": "step_6",
       "stepNumber": 6,
       "title": "The Backwards Badge & The CDTO",
-      "laptopPrompt": "By the vending machine, a figure steps forward wearing a badge flipped backwards so you can't see the front. You hold the black coffee and your risk report—and discover this is the Chief Digital & Technology Officer (CDTO), who holds the master key to free the security team and reset all systems.",
+      "laptopPrompt": "By the vending machine, a figure steps forward wearing a badge flipped backwards so you can't see the front. You hold the black coffee and your risk report – and discover this is the Chief Digital & Technology Officer (CDTO), who holds the master key to free the security team and reset all systems.",
       "options": [
         {
           "id": "s6_opt_1",
@@ -207,7 +207,7 @@
       "id": "step_terminal_loss",
       "type": "terminal_loss",
       "title": "Exercise Ended: Start From the Beginning",
-      "laptopPrompt": "This choice triggered a terminal setback in the simulation. Back and forward navigation are locked on this screen—you can only start from the beginning.",
+      "laptopPrompt": "This choice triggered a terminal setback in the simulation. Back and forward navigation are locked on this screen – you can only start from the beginning.",
       "allowBack": false,
       "allowForward": false,
       "primaryAction": "Start from the beginning"

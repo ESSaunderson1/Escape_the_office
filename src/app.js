@@ -14,7 +14,55 @@ function currentStepId() {
   return location.hash.slice(1) || game.startStepId;
 }
 
+// Feedback from the choice that led to the current screen (advance or terminal loss)
+let arrivalFeedback = null;
+
+function setFeedback(text) {
+  const region = document.getElementById("feedback");
+  region.replaceChildren();
+  if (text) region.append(el("div", "govuk-inset-text", text));
+}
+
+function renderEnding(ending) {
+  const heading = el("h1", "govuk-heading-xl", ending.title);
+  heading.id = "step-title";
+  heading.tabIndex = -1;
+
+  const button = el("button", "govuk-button", ending.primaryAction);
+  button.type = "button";
+  button.dataset.module = "govuk-button";
+  button.addEventListener("click", () => {
+    arrivalFeedback = null;
+    location.hash = game.startStepId;
+  });
+
+  gameEl.replaceChildren(heading, feedbackRegion(), el("p", "govuk-body-l", ending.laptopPrompt), button);
+  setFeedback(arrivalFeedback);
+}
+
+function feedbackRegion() {
+  const region = el("div");
+  region.id = "feedback";
+  region.setAttribute("role", "status");
+  return region;
+}
+
+function choose(option, form) {
+  if (option.outcome === "retry") {
+    form.reset();
+    setFeedback(option.feedback);
+    return;
+  }
+  arrivalFeedback = option.feedback;
+  location.hash = option.nextStepId;
+}
+
 function renderStep(stepId) {
+  const ending = game.endings[stepId];
+  if (ending) {
+    renderEnding(ending);
+    return;
+  }
   const step = game.steps[stepId];
   if (!step) {
     gameEl.replaceChildren(el("h1", "govuk-heading-xl", "Page not found"));
@@ -60,12 +108,16 @@ function renderStep(stepId) {
   form.append(group, button);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (!form.elements.option.value) {
+    const chosen = form.elements.option.value;
+    if (!chosen) {
       showSelectionError(group, fieldset, radios);
+      return;
     }
+    choose(step.options.find((option) => option.id === chosen), form);
   });
 
-  gameEl.replaceChildren(heading, prompt, form);
+  gameEl.replaceChildren(heading, feedbackRegion(), prompt, form);
+  setFeedback(arrivalFeedback);
 }
 
 // GOV.UK pattern: error summary at the top, message above the radios
@@ -99,8 +151,12 @@ function showSelectionError(group, fieldset, radios) {
   summary.focus();
 }
 
-function render() {
+function render(moveFocus = true) {
   renderStep(currentStepId());
+  // Back/Forward and manual URL changes must not replay old feedback
+  arrivalFeedback = null;
+  const heading = document.getElementById("step-title");
+  if (moveFocus && heading) heading.focus();
 }
 
 async function init() {
@@ -116,8 +172,8 @@ async function init() {
     note.textContent = game.rules.safetyNote;
     note.hidden = false;
 
-    render();
-    window.addEventListener("hashchange", render);
+    render(false);
+    window.addEventListener("hashchange", () => render());
   } catch (error) {
     errorEl.textContent = `Could not load the game (${error.message}). Open this page using a local web server.`;
     errorEl.hidden = false;
