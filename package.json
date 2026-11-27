@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "playwright test",
+    "test:a11y": "playwright test",
+    "test:report": "playwright show-report"
   },
   "keywords": [],
   "author": "",
@@ -12,5 +14,10 @@
   "type": "commonjs",
   "dependencies": {
     "dfe-frontend": "^2.0.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "http-server": "^14.1.1"
   }
 }
