@@ -6,6 +6,7 @@
     "optionsPerStep": 3,
     "allowBackForwardOnActiveSteps": true,
     "allowBackForwardOnTerminalLoss": false,
+    "hintLabel": "Need a hint?",
     "safetyNote": "Everyone in the building – including the security team downstairs – is safe with access to toilets, food, and water."
   },
   "startStepId": "step_1",
@@ -50,6 +51,7 @@
     "step_2": {
       "id": "step_2",
       "stepNumber": 2,
+      "hint": ["hint text"],
       "title": "The Access-Control Door & Unattended Badge",
       "laptopPrompt": "Carrying your laptop, you reach the access-control door between your area and the lifts. Your screen flags a classic physical security slip-up: an ID badge has been left unattended on a nearby desk.",
       "options": [
@@ -79,9 +81,11 @@
     "step_3": {
       "id": "step_3",
       "stepNumber": 3,
+      "hint": ["hint text"],
       "title": "Lift Keypad & Exposed C# Code",
       "laptopPrompt": "At the lifts, the call buttons are unresponsive. A pop-up opens on your laptop displaying a C# snippet leaked from a public repository of a digital service, pointing to a hardcoded fallback code tied to the current Education Secretary's birthday (10-10-74).",
       "codeBlock": {
+        "caption": "Code from the public repository",
         "language": "csharp",
         "code": "// TODO: Remove before release - leaked in public repo commit #4092\n// Fallback lift override pin uses SecEd birthday (DD-MM-YY) -> \"10-10-74\"\npublic static string GetLiftOverrideCode(DateTime secEdDob)\n{\n    return secEdDob.ToString(\"dd-MM-yy\");\n}"
       },
@@ -112,6 +116,7 @@
     "step_4": {
       "id": "step_4",
       "stepNumber": 4,
+      "hint": ["hint text"],
       "title": "Pitch-Black Lower Ground Floor & Screen Contrast",
       "laptopPrompt": "The lift arrives on the pitch-black lower ground floor. Keeping one hand on the wall handrail to stay steady, you look at your laptop – but the screen message has poor colour contrast (failing WCAG 2.2 AA) and is barely legible in the dark.",
       "lowContrastChallenge": {
@@ -145,6 +150,7 @@
     "step_5": {
       "id": "step_5",
       "stepNumber": 5,
+      "hint": ["hint text"],
       "title": "Risk Reporting & The Boss's Black Coffee",
       "laptopPrompt": "At the vending machine, your laptop asks you to submit accurate risk reporting before dispensing the boss's order – black coffee – covering the cyber, security, and accessibility issues found so far.",
       "options": [
@@ -174,6 +180,7 @@
     "step_6": {
       "id": "step_6",
       "stepNumber": 6,
+      "hint": ["hint text"],
       "title": "The Backwards Badge & The CDTO",
       "laptopPrompt": "By the vending machine, a figure steps forward wearing a badge flipped backwards so you can't see the front. You hold the black coffee and your risk report – and discover this is the Chief Digital & Technology Officer (CDTO), who holds the master key to free the security team and reset all systems.",
       "options": [

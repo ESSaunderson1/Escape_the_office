@@ -1,0 +1,75 @@
+const { test, expect } = require("@playwright/test");
+const { expectNoViolations } = require("./helpers/axe");
+const { startGame, choose } = require("./helpers/game");
+
+test.describe("Hints", () => {
+  test.beforeEach(async ({ page }) => {
+    await startGame(page);
+  });
+
+  test("the hint starts collapsed and the heading keeps focus", async ({ page }) => {
+    const hint = page.locator("details#hint");
+    await expect(hint).toBeVisible();
+    await expect(hint).not.toHaveAttribute("open", "");
+    await expect(page.getByText("A white-hat hacker note")).toBeHidden();
+    await choose(page, /Inspect what triggered/);
+    await expect(page.locator("#step-title")).toBeFocused();
+    await expect(page.locator("details#hint")).not.toHaveAttribute("open", "");
+  });
+
+  test("Enter opens and Space closes the hint by keyboard", async ({ page }) => {
+    const summary = page.locator("details#hint > summary");
+    await page.locator("#step-title").focus();
+    await page.keyboard.press("Tab");
+    await expect(summary).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("details#hint")).toHaveAttribute("open", "");
+    await expect(page.getByText("A white-hat hacker note")).toBeVisible();
+    await expectNoViolations(page);
+    await page.keyboard.press("Space");
+    await expect(page.locator("details#hint")).not.toHaveAttribute("open", "");
+  });
+
+  test("an open hint survives a retry but resets on the next step", async ({ page }) => {
+    await page.getByText("Need a hint?").click();
+    await choose(page, /Post in the team chat/);
+    await expect(page.locator("details#hint")).toHaveAttribute("open", "");
+    await choose(page, /Inspect what triggered/);
+    await expect(page.locator("details#hint")).not.toHaveAttribute("open", "");
+  });
+
+  test("a hint resets to collapsed when going back to a step", async ({ page }) => {
+    await page.getByText("Need a hint?").click();
+    await choose(page, /Inspect what triggered/);
+    await page.getByRole("link", { name: "Back" }).click();
+    await expect(page.locator("details#hint")).not.toHaveAttribute("open", "");
+  });
+
+  test("steps with no hint text show no hint control", async ({ page }) => {
+    await page.route("**/data/game.json", async (route) => {
+      const response = await route.fetch();
+      const game = await response.json();
+      game.steps.step_1.hint = [];
+      await route.fulfill({ response, json: game });
+    });
+    await page.goto("/?no-hint#step_1");
+    await expect(page.locator("#step-title")).toBeVisible();
+    await expect(page.locator("details")).toHaveCount(0);
+  });
+
+  test("the placeholder hint on every step has no axe violations when open", async ({ page }) => {
+    const advance = [
+      /Inspect what triggered/,
+      /Use the unattended ID badge/,
+      /Enter "10-10-74"/,
+      /Switch the display to high contrast/,
+      /Submit accurate risk reporting/,
+    ];
+    for (const answer of advance) {
+      await choose(page, answer);
+      await page.getByText("Need a hint?").click();
+      await expect(page.getByText("hint text", { exact: true })).toBeVisible();
+      await expectNoViolations(page);
+    }
+  });
+});

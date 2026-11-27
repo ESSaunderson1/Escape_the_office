@@ -124,6 +124,37 @@ function renderStart() {
   );
 }
 
+// Scrollable code must be keyboard reachable, so the <pre> is a focusable named region
+function codeControl(step) {
+  if (!step.codeBlock) return [];
+
+  const caption = el("p", "govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-2", step.codeBlock.caption);
+  caption.id = "code-caption";
+  const pre = el("pre", "code-block");
+  pre.tabIndex = 0;
+  pre.setAttribute("role", "region");
+  pre.setAttribute("aria-labelledby", "code-caption");
+  const code = el("code", "", step.codeBlock.code);
+  if (step.codeBlock.language) code.className = `language-${step.codeBlock.language}`;
+  pre.append(code);
+  return [caption, pre];
+}
+
+// Native <details>: collapsed by default, Enter/Space toggle it, no script needed
+function hintControl(step) {
+  const paragraphs = (step.hint || []).filter((text) => text.trim());
+  if (!paragraphs.length) return [];
+
+  const details = el("details", "govuk-details");
+  details.id = "hint";
+  const summary = el("summary", "govuk-details__summary");
+  summary.append(el("span", "govuk-details__summary-text", game.rules.hintLabel));
+  const body = el("div", "govuk-details__text");
+  paragraphs.forEach((text) => body.append(el("p", "govuk-body", text)));
+  details.append(summary, body);
+  return [details];
+}
+
 function renderStep(stepId) {
   if (stepId === START_ID) {
     renderStart();
@@ -191,7 +222,7 @@ function renderStep(stepId) {
     choose(options.find((option) => option.id === chosen), form);
   });
 
-  gameEl.replaceChildren(heading, feedbackRegion(), prompt, form);
+  gameEl.replaceChildren(heading, feedbackRegion(), prompt, ...codeControl(step), ...hintControl(step), form);
   setFeedback(arrivalFeedback);
 }
 
