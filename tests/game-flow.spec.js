@@ -26,7 +26,7 @@ test.describe("Whole game", () => {
     );
     await expect(page.getByRole("radio")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Back" })).toBeVisible();
-    await expect(page.locator("#safety-note")).toBeVisible();
+    await expect(page.locator("#safety-note")).toBeHidden();
     await expectNoViolations(page);
 
     await page.getByRole("button", { name: "Start from the beginning" }).click();

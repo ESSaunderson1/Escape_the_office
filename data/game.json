@@ -217,7 +217,8 @@
       "laptopPrompt": "With the backwards badge checked, the black coffee served, and your risk report delivered, the CDTO uses the master key to unlock the security team and restore the building and IT systems. Everyone is safe and sound.",
       "allowBack": true,
       "allowForward": false,
-      "primaryAction": "Start from the beginning"
+      "primaryAction": "Start from the beginning",
+      "learnedLinkLabel": "What did we learn?"
     },
     "step_terminal_loss": {
       "id": "step_terminal_loss",
@@ -228,5 +229,18 @@
       "allowForward": false,
       "primaryAction": "Start from the beginning"
     }
+  },
+  "learned": {
+    "title": "What did we learn?",
+    "intro": "Placeholder: a short introduction to what the escape room was teaching.",
+    "backLabel": "Back to the end of the game",
+    "sections": [
+      { "stepId": "step_1", "heading": "Step 1: The Targeted Laptop", "text": "Placeholder: what we learned from this step." },
+      { "stepId": "step_2", "heading": "Step 2: The Access-Control Door & Unattended Badge", "text": "Placeholder: what we learned from this step." },
+      { "stepId": "step_3", "heading": "Step 3: Lift Keypad & Exposed C# Code", "text": "Placeholder: what we learned from this step." },
+      { "stepId": "step_4", "heading": "Step 4: Pitch-Black Lower Ground Floor & Screen Contrast", "text": "Placeholder: what we learned from this step." },
+      { "stepId": "step_5", "heading": "Step 5: Risk Reporting & The Boss's Black Coffee", "text": "Placeholder: what we learned from this step." },
+      { "stepId": "step_6", "heading": "Step 6: The Backwards Badge & The CDTO", "text": "Placeholder: what we learned from this step." }
+    ]
   }
 }

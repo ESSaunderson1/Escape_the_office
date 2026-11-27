@@ -51,6 +51,12 @@ function renderEnding(ending) {
   });
 
   gameEl.replaceChildren(heading, feedbackRegion(), el("p", "govuk-body", ending.laptopPrompt), button);
+  if (ending.learnedLinkLabel) {
+    const link = el("a", "govuk-link govuk-!-display-block govuk-!-margin-bottom-6", ending.learnedLinkLabel);
+    link.href = "learned.html";
+    link.id = "learned-link";
+    gameEl.insertBefore(link, button);
+  }
   setFeedback(arrivalFeedback);
 }
 
@@ -180,6 +186,8 @@ function hintControl(step) {
 }
 
 function renderStep(stepId) {
+  // The safety note is hidden on the win ending only
+  document.getElementById("safety-note").hidden = game.endings[stepId]?.type === "win";
   if (stepId === START_ID) {
     renderStart();
     return;
