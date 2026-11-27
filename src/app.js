@@ -14,6 +14,18 @@ function currentStepId() {
   return location.hash.slice(1) || game.startStepId;
 }
 
+// Our own position in the browser history, so we know when Forward is possible
+let position = 0;
+let furthest = 0;
+const visited = [];
+
+function goTo(stepId) {
+  position += 1;
+  furthest = position;
+  history.pushState({ position }, "", `#${stepId}`);
+  render();
+}
+
 // Feedback from the choice that led to the current screen (advance or terminal loss)
 let arrivalFeedback = null;
 
@@ -33,7 +45,7 @@ function renderEnding(ending) {
   button.dataset.module = "govuk-button";
   button.addEventListener("click", () => {
     arrivalFeedback = null;
-    location.hash = game.startStepId;
+    goTo(game.startStepId);
   });
 
   gameEl.replaceChildren(heading, feedbackRegion(), el("p", "govuk-body-l", ending.laptopPrompt), button);
@@ -48,13 +60,44 @@ function feedbackRegion() {
 }
 
 function choose(option, form) {
+  if (option.id === FORWARD_ID) {
+    history.forward();
+    return;
+  }
   if (option.outcome === "retry") {
     form.reset();
     setFeedback(option.feedback);
     return;
   }
   arrivalFeedback = option.feedback;
-  location.hash = option.nextStepId;
+  goTo(option.nextStepId);
+}
+
+const FORWARD_ID = "go_forward";
+
+function forwardOption() {
+  const nextId = visited[position + 1];
+  const target = game.steps[nextId] || game.endings[nextId];
+  return {
+    id: FORWARD_ID,
+    label: target ? `Go forward to "${target.title}"` : "Go forward to the step you were just on",
+  };
+}
+
+// Back mirrors the browser Back button, but is hidden where game.json locks it
+function renderBackLink(stepId) {
+  const slot = document.getElementById("back-slot");
+  slot.replaceChildren();
+  const ending = game.endings[stepId];
+  const allowed = ending ? ending.allowBack : game.rules.allowBackForwardOnActiveSteps;
+  if (position === 0 || !allowed) return;
+  const link = el("a", "govuk-back-link", "Back");
+  link.href = "#";
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    history.back();
+  });
+  slot.append(link);
 }
 
 function renderStep(stepId) {
@@ -85,7 +128,11 @@ function renderStep(stepId) {
   const radios = el("div", "govuk-radios");
   radios.dataset.module = "govuk-radios";
 
-  step.options.forEach((option, index) => {
+  const options = [...step.options];
+  if (position < furthest && game.rules.allowBackForwardOnActiveSteps) {
+    options.push(forwardOption());
+  }
+  options.forEach((option, index) => {
     const item = el("div", "govuk-radios__item");
     const input = el("input", "govuk-radios__input");
     input.type = "radio";
@@ -113,7 +160,7 @@ function renderStep(stepId) {
       showSelectionError(group, fieldset, radios);
       return;
     }
-    choose(step.options.find((option) => option.id === chosen), form);
+    choose(options.find((option) => option.id === chosen), form);
   });
 
   gameEl.replaceChildren(heading, feedbackRegion(), prompt, form);
@@ -152,7 +199,10 @@ function showSelectionError(group, fieldset, radios) {
 }
 
 function render(moveFocus = true) {
-  renderStep(currentStepId());
+  const stepId = currentStepId();
+  visited[position] = stepId;
+  renderBackLink(stepId);
+  renderStep(stepId);
   // Back/Forward and manual URL changes must not replay old feedback
   arrivalFeedback = null;
   const heading = document.getElementById("step-title");
@@ -172,8 +222,17 @@ async function init() {
     note.textContent = game.rules.safetyNote;
     note.hidden = false;
 
+    position = history.state?.position ?? 0;
+    furthest = position;
+    history.replaceState({ position }, "");
     render(false);
-    window.addEventListener("hashchange", () => render());
+    window.addEventListener("popstate", (event) => {
+      // Typed or edited URLs have no saved position, so treat them as a new entry
+      position = event.state?.position ?? position + 1;
+      furthest = Math.max(furthest, position);
+      history.replaceState({ position }, "");
+      render();
+    });
   } catch (error) {
     errorEl.textContent = `Could not load the game (${error.message}). Open this page using a local web server.`;
     errorEl.hidden = false;
