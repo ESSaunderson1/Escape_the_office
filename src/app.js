@@ -35,6 +35,50 @@ let arrivalOops = null;
 let arrivalGameOver = null;
 const OOPS_ID = "oops";
 
+// Each step's shuffled option order is kept for the play-through, so Back, Forward and reloads show the same order
+const ORDER_KEY = "escape-option-order";
+
+function loadOrders() {
+  try {
+    return JSON.parse(sessionStorage.getItem(ORDER_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveOrders(orders) {
+  try {
+    sessionStorage.setItem(ORDER_KEY, JSON.stringify(orders));
+  } catch {
+    // Storage can be blocked; the order then lasts only until the next reload
+  }
+}
+
+function shuffled(items) {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [copy[index], copy[swap]] = [copy[swap], copy[index]];
+  }
+  return copy;
+}
+
+// Step 3 keeps its authored order, and ?options=authored switches shuffling off for tests
+function orderedOptions(stepId, step) {
+  const authored = [...step.options];
+  const pinned = new URLSearchParams(location.search).get("options") === "authored";
+  if (pinned || authored.some((option) => option.codeEntry)) return authored;
+
+  const orders = loadOrders();
+  const saved = (orders[stepId] || []).map((id) => authored.find((option) => option.id === id));
+  if (saved.length === authored.length && saved.every(Boolean)) return saved;
+
+  const fresh = shuffled(authored);
+  orders[stepId] = fresh.map((option) => option.id);
+  saveOrders(orders);
+  return fresh;
+}
+
 function setFeedback(text) {
   const region = document.getElementById("feedback");
   region.replaceChildren();
@@ -186,6 +230,12 @@ function renderBackLink(stepId) {
 }
 
 function renderStart() {
+  // Starting again always means a fresh shuffle
+  try {
+    sessionStorage.removeItem(ORDER_KEY);
+  } catch {
+    // Nothing saved, nothing to clear
+  }
   const heading = el("h1", "govuk-heading-xl", game.gameTitle);
   heading.id = "step-title";
   heading.tabIndex = -1;
@@ -304,7 +354,7 @@ function renderStep(stepId) {
   const radios = el("div", "govuk-radios govuk-radios--conditional");
   radios.dataset.module = "govuk-radios";
 
-  const options = [...step.options];
+  const options = orderedOptions(stepId, step);
   if (position < furthest && game.rules.allowBackForwardOnActiveSteps && visited[position + 1] !== OOPS_ID) {
     options.push(forwardOption());
   }
