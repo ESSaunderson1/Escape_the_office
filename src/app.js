@@ -99,6 +99,16 @@ function renderEnding(ending) {
   });
 
   gameEl.replaceChildren(heading, feedbackRegion(), el("p", "govuk-body", ending.laptopPrompt), button);
+  if (ending.congratulations) {
+    gameEl.insertBefore(el("h2", "govuk-heading-m", ending.congratulationsHeading), button);
+    gameEl.insertBefore(el("p", "govuk-body", ending.congratulations), button);
+  }
+  if (ending.certificateLinkLabel) {
+    const link = el("a", "govuk-link govuk-!-display-block govuk-!-margin-bottom-4", ending.certificateLinkLabel);
+    link.href = "certificate.html";
+    link.id = "certificate-link";
+    gameEl.insertBefore(link, button);
+  }
   if (ending.learnedLinkLabel) {
     const link = el("a", "govuk-link govuk-!-display-block govuk-!-margin-bottom-6", ending.learnedLinkLabel);
     link.href = "learned.html";

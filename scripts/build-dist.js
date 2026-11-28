@@ -19,7 +19,7 @@ if (!fs.existsSync(path.join(root, "accessibility.html"))) {
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist);
 
-for (const page of ["index.html", "learned.html", "accessibility.html"]) {
+for (const page of ["index.html", "learned.html", "certificate.html", "accessibility.html"]) {
   const html = fs.readFileSync(path.join(root, page), "utf8");
   fs.writeFileSync(path.join(dist, page), html.split(OLD_PATH).join(NEW_PATH));
 }
