@@ -21,7 +21,7 @@ test.describe("Start page", () => {
     await expect(page.getByRole("button", { name: "Start" })).toHaveClass(/govuk-button--start/);
     await expect(page.getByRole("radio")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Back" })).toHaveCount(0);
-    await expect(page.locator("#safety-note")).toBeVisible();
+    await expect(page.locator("#safety-note")).toBeHidden();
   });
 
   test("the Start button works by keyboard", async ({ page }) => {

@@ -261,7 +261,7 @@ function renderStart() {
 
   gameEl.replaceChildren(
     heading,
-    el("p", "govuk-body", game.start.intro),
+    ...game.start.paragraphs.map((text) => el("p", "govuk-body", text)),
     el("p", "govuk-body govuk-!-font-weight-bold", game.start.question),
     button
   );
@@ -323,8 +323,8 @@ function hintControl(step) {
 }
 
 function renderStep(stepId) {
-  // The safety note is hidden on the win ending only
-  document.getElementById("safety-note").hidden = game.endings[stepId]?.type === "win";
+  // The safety note is hidden on the start page and the win ending
+  document.getElementById("safety-note").hidden = stepId === START_ID || game.endings[stepId]?.type === "win";
   if (stepId === START_ID) {
     renderStart();
     return;
