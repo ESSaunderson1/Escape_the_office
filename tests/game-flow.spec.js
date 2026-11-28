@@ -35,13 +35,13 @@ test.describe("Whole game", () => {
   });
 
   for (const [index, step] of steps.entries()) {
-    test(`a terminal loss on step ${index + 1} ends the exercise with no Back link`, async ({ page }) => {
+    test(`a wrong choice on step ${index + 1} ends the game with no Back link`, async ({ page }) => {
       await startGame(page);
       for (const earlier of steps.slice(0, index)) await choose(page, earlier.good);
       await choose(page, step.bad);
-      await expect(page).toHaveURL(/#step_terminal_loss$/);
+      await expect(page).toHaveURL(/#step_game_over$/);
       await expect(page.getByRole("link", { name: "Back" })).toHaveCount(0);
-      await expect(page.getByRole("status")).toContainText("Terminal loss");
+      await expect(page.locator("#game li")).toHaveCount(index);
       await expect(page.locator("#safety-note")).toBeVisible();
     });
   }

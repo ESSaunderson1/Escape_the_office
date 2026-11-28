@@ -63,19 +63,22 @@ test.describe("Back and Forward", () => {
     await expect(page.getByRole("radio", { name: /Go forward/ })).toHaveCount(0);
   });
 
-  test("a retry does not add a history entry", async ({ page }) => {
+  test("a wrong answer adds an Oops history entry that Back steps out of", async ({ page }) => {
     await startGame(page);
     await choose(page, /Post in the team chat/);
-    await choose(page, /Inspect what triggered/);
+    await expect(page).toHaveURL(/#oops$/);
     await page.goBack();
     await expect(page).toHaveURL(/#step_1$/);
     await expect(page.locator("#step-title")).toHaveText("The Targeted Laptop");
+    await expect(page.getByRole("radio", { name: /Go forward/ })).toHaveCount(0);
+    await choose(page, /Inspect what triggered/);
+    await expect(page).toHaveURL(/#step_2$/);
   });
 
-  test("terminal loss hides the Back link", async ({ page }) => {
+  test("game over hides the Back link", async ({ page }) => {
     await startGame(page);
     await choose(page, /Pull the power/);
-    await expect(page).toHaveURL(/#step_terminal_loss$/);
+    await expect(page).toHaveURL(/#step_game_over$/);
     await expect(page.getByRole("link", { name: "Back" })).toHaveCount(0);
     await expect(page.getByRole("radio")).toHaveCount(0);
   });

@@ -30,21 +30,22 @@
           "label": "Inspect what triggered right after the accidental click (such as a recent browser extension, download, or local script prompt) to read the next instruction.",
           "outcome": "advance",
           "nextStepId": "step_2",
-          "feedback": "You spot the white-hat prompt right after the click. Your next instruction appears: head toward the lifts, starting with the access-control door."
+          "feedback": "Reading the prompt before acting was the right call: in any suspected incident you work out what changed first, and it keeps the white-hat clue intact. Your next instruction appears: head toward the lifts, starting with the access-control door.",
+          "didRight": "You read the white-hat prompt before acting, so you kept the evidence and the clue."
         },
         {
           "id": "s1_opt_2",
           "label": "Post in the team chat asking who tripped the alarm.",
           "outcome": "retry",
           "nextStepId": null,
-          "feedback": "Wrong option: messaging the chat creates noise and wastes precious time without revealing why your laptop is different. Go back and try another option."
+          "feedback": "Posting in the team chat creates noise and spreads panic without telling you why your laptop is different. Read the prompt on your own machine first."
         },
         {
           "id": "s1_opt_3",
           "label": "Pull the power or wipe the machine immediately before reading the prompt.",
           "outcome": "terminal_loss",
-          "nextStepId": "step_terminal_loss",
-          "feedback": "Terminal loss: wiping or cutting power before reading the prompt severs the white-hat clue and locks you out of the exercise. You can only start from the beginning."
+          "nextStepId": "step_game_over",
+          "feedback": "Wiping the machine or pulling the power before reading the prompt destroys the white-hat clue and any evidence of what happened, and locks you out of the exercise."
         }
       ]
     },
@@ -60,21 +61,22 @@
           "label": "Use the unattended ID badge left on the desk to open the access-control door, noting the risk of leaving credentials unguarded.",
           "outcome": "advance",
           "nextStepId": "step_3",
-          "feedback": "The badge clears the reader and the door clicks open – a clear reminder of why badges shouldn't be left on desks. You reach the lift lobby."
+          "feedback": "Using the unattended badge was the right move here, and it shows why badges left on desks are a risk: anyone can pick one up and walk through a secure door. The door clicks open and you reach the lift lobby.",
+          "didRight": "You spotted an unattended badge and used it to get through the access-control door."
         },
         {
           "id": "s2_opt_2",
           "label": "Search your own pockets and bag first to see if your own badge works.",
           "outcome": "retry",
           "nextStepId": null,
-          "feedback": "Wrong option: your own badge doesn't clear this door right now. Go back and reconsider what you spotted."
+          "feedback": "Your own badge doesn't clear this door right now. Think again about what else you spotted on the desk."
         },
         {
           "id": "s2_opt_3",
           "label": "Force or jam the access-control lock to pry the door open.",
           "outcome": "terminal_loss",
-          "nextStepId": "step_terminal_loss",
-          "feedback": "Terminal loss: forcing the lock trips a physical security lockdown and ends your run. You can only start from the beginning."
+          "nextStepId": "step_game_over",
+          "feedback": "Forcing the lock trips a physical security lockdown and ends your run."
         }
       ]
     },
@@ -94,8 +96,8 @@
           "id": "s3_opt_1",
           "label": "Pry open the lift control panel or pull emergency power breakers.",
           "outcome": "terminal_loss",
-          "nextStepId": "step_terminal_loss",
-          "feedback": "Terminal loss: tampering with the lift controls triggers a fault lock and ends the attempt. You can only start from the beginning."
+          "nextStepId": "step_game_over",
+          "feedback": "Tampering with the lift controls triggers a fault lock and ends the attempt."
         },
         {
           "id": "s3_opt_2",
@@ -108,10 +110,11 @@
             "nonNumberError": "Enter numbers only",
             "correct": {
               "nextStepId": "step_4",
-              "feedback": "The lift buttons light up and accept the override code – proving how risky hardcoded secrets in public repositories can be. You head to the lower ground floor."
+              "feedback": "The lift accepts the override code. A secret hardcoded into software and left in a public repository can be found by anyone, which is why secrets should never be committed. You head to the lower ground floor.",
+              "didRight": "You used the leaked override code from the public repository to start the lift."
             },
             "wrong": {
-              "feedback": "Wrong number: the keypad rejects the code and the buttons stay dead. Check the clue on your laptop and try again."
+              "feedback": "The keypad rejects that number and the buttons stay dead. Check the clue on your laptop and try again."
             }
           }
         }
@@ -134,21 +137,22 @@
           "label": "Switch the display to high contrast so the faint text is clearly readable, then follow the prompt along the handrail to the vending machine.",
           "outcome": "advance",
           "nextStepId": "step_5",
-          "feedback": "Fixing the colour contrast makes the instructions immediately clear, and keeping your hand on the handrail guides you safely to the vending machine."
+          "feedback": "Switching to high contrast makes the instructions readable. Text needs enough contrast against its background (WCAG 2.2 AA asks for at least 4.5:1) so that everyone can read it. With the directions clear and your hand on the handrail, you reach the vending machine safely.",
+          "didRight": "You switched the display to high contrast so the text was readable."
         },
         {
           "id": "s4_opt_2",
           "label": "Squint at the low-contrast text and guess the directions without fixing contrast.",
           "outcome": "retry",
           "nextStepId": null,
-          "feedback": "Wrong option: straining to read low-contrast text leads to a misread turn and no vending machine in sight. Go back and address the contrast issue."
+          "feedback": "Straining to read low-contrast text leads to a misread turn and no vending machine in sight. Fix the contrast problem first."
         },
         {
           "id": "s4_opt_3",
           "label": "Let go of the handrail and walk blindly across the dark floor staring only at the screen.",
           "outcome": "terminal_loss",
-          "nextStepId": "step_terminal_loss",
-          "feedback": "Terminal loss: losing your physical reference in the pitch-black room triggers a safety sensor fault. You can only start from the beginning."
+          "nextStepId": "step_game_over",
+          "feedback": "Letting go of the handrail in the pitch-black room means you lose your physical reference, and a safety sensor trips."
         }
       ]
     },
@@ -164,21 +168,22 @@
           "label": "Submit accurate risk reporting covering the security and accessibility findings and select black coffee.",
           "outcome": "advance",
           "nextStepId": "step_6",
-          "feedback": "Your accurate risk report is logged and the vending machine dispenses a hot black coffee. You're ready for the final handover."
+          "feedback": "An accurate risk report was the right thing to submit: it gives decision makers the real picture of the security and accessibility risks. It is logged and the vending machine dispenses a hot black coffee. You're ready for the final handover.",
+          "didRight": "You submitted an accurate risk report covering security and accessibility."
         },
         {
           "id": "s5_opt_2",
           "label": "Submit a vague one-line note or select a latte/tea instead of black coffee.",
           "outcome": "retry",
           "nextStepId": null,
-          "feedback": "Wrong option: the order doesn't go through due to incomplete risk reporting or the wrong drink selection. Go back and fix it."
+          "feedback": "The order doesn't go through, because the risk report was incomplete or the wrong drink was chosen. Try again with a complete report and the right drink."
         },
         {
           "id": "s5_opt_3",
           "label": "Force-override the dispenser or enter false risk data to speed things up.",
           "outcome": "terminal_loss",
-          "nextStepId": "step_terminal_loss",
-          "feedback": "Terminal loss: bypassing or falsifying risk reporting triggers a compliance lockout. You can only start from the beginning."
+          "nextStepId": "step_game_over",
+          "feedback": "Bypassing the dispenser or falsifying risk data triggers a compliance lockout."
         }
       ]
     },
@@ -194,24 +199,32 @@
           "label": "Ask the person to turn their badge around so you can verify it, then serve the black coffee and share your risk report so the CDTO can use the master key.",
           "outcome": "advance",
           "nextStepId": "step_win",
-          "feedback": "Once verified, the CDTO takes the black coffee and your risk findings, uses the master key to release the security team, and resets all building and IT systems."
+          "feedback": "Asking to see the badge the right way round was the right check: you verify who you are dealing with before sharing anything sensitive. Once verified, the CDTO takes the black coffee and your risk findings, uses the master key to release the security team, and resets all building and IT systems.",
+          "didRight": "You asked the CDTO to turn the badge round to verify them before handing anything over."
         },
         {
           "id": "s6_opt_2",
           "label": "Offer the wrong drink or hold back your risk report.",
           "outcome": "retry",
           "nextStepId": null,
-          "feedback": "Wrong option: the CDTO holds off until the black coffee and complete risk findings are provided. Go back and try again."
+          "feedback": "The CDTO holds off until the black coffee and complete risk findings are provided. Try again."
         },
         {
           "id": "s6_opt_3",
           "label": "Accept the backwards badge without asking to see it and hand over sensitive access details blindly.",
           "outcome": "terminal_loss",
-          "nextStepId": "step_terminal_loss",
-          "feedback": "Terminal loss: accepting an unverified backwards badge and handing over sensitive details fails the security check. You can only start from the beginning."
+          "nextStepId": "step_game_over",
+          "feedback": "Accepting an unverified backwards badge and handing over sensitive details fails the security check."
         }
       ]
     }
+  },
+  "oops": {
+    "title": "Oops",
+    "intro": "That didn't work, but you can still recover.",
+    "wentWrongHeading": "What went wrong",
+    "backLabel": "Back",
+    "fallback": "That choice didn't work. Go back and try again."
   },
   "endings": {
     "step_win": {
@@ -224,11 +237,15 @@
       "primaryAction": "Start from the beginning",
       "learnedLinkLabel": "What did we learn?"
     },
-    "step_terminal_loss": {
-      "id": "step_terminal_loss",
-      "type": "terminal_loss",
-      "title": "Exercise Ended: Start From the Beginning",
-      "laptopPrompt": "This choice triggered a terminal setback in the simulation. Back and forward navigation are locked on this screen – you can only start from the beginning.",
+    "step_game_over": {
+      "id": "step_game_over",
+      "type": "game_over",
+      "title": "Game over",
+      "laptopPrompt": "The exercise ends here, but there is plenty to learn from how far you got.",
+      "didRightHeading": "What you did right",
+      "noProgressText": "You didn't get past the first step this time.",
+      "wentWrongHeading": "What went wrong",
+      "fallbackWentWrong": "A choice you made ended the exercise.",
       "allowBack": false,
       "allowForward": false,
       "primaryAction": "Start from the beginning"

@@ -29,22 +29,24 @@ test.describe("Step 3 code entry", () => {
     test(`the code "${code}" opens the lift and moves on to step 4`, async ({ page }) => {
       await choose(page, { code });
       await expect(page).toHaveURL(/#step_4$/);
-      await expect(page.getByRole("status")).toContainText("The lift buttons light up");
+      await expect(page.getByRole("status")).toContainText("The lift accepts the override code");
     });
   }
 
   for (const code of ["1234", "0000", "10107", "1010741", "12345678901234"]) {
-    test(`the wrong number "${code}" stays on step 3 and clears the form`, async ({ page }) => {
+    test(`the wrong number "${code}" opens the Oops screen`, async ({ page }) => {
       await choose(page, { code });
-      await expect(page).toHaveURL(/#step_3$/);
-      await expect(page.getByRole("status")).toContainText("Wrong number");
-      await expect(page.getByRole("radio", { name: CODE_RADIO })).not.toBeChecked();
-      await expect(page.getByLabel("Lift keypad code")).toBeHidden();
+      await expect(page).toHaveURL(/#oops$/);
+      await expect(page.locator("#game .govuk-inset-text")).toContainText("keypad rejects that number");
     });
   }
 
-  test("after a wrong number you can try again and succeed", async ({ page }) => {
+  test("after a wrong number, Back returns to a fresh step 3 where you can succeed", async ({ page }) => {
     await choose(page, { code: "0000" });
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(page).toHaveURL(/#step_3$/);
+    await expect(page.getByRole("radio", { name: CODE_RADIO })).not.toBeChecked();
+    await expect(page.getByLabel("Lift keypad code")).toBeHidden();
     await choose(page, { code: "101074" });
     await expect(page).toHaveURL(/#step_4$/);
   });
@@ -66,7 +68,7 @@ test.describe("Step 3 code entry", () => {
   test("letters show a numbers-only error rather than counting as a wrong guess", async ({ page }) => {
     await choose(page, { code: "abc123" });
     await expect(page.locator("#error-summary")).toContainText("Enter numbers only");
-    await expect(page.getByRole("status")).not.toContainText("Wrong number");
+    await expect(page).toHaveURL(/#step_3$/);
   });
 
   test("the error clears once a number is entered", async ({ page }) => {
@@ -85,9 +87,9 @@ test.describe("Step 3 code entry", () => {
     await expect(page).toHaveURL(/#step_3$/);
   });
 
-  test("prying open the panel is still a terminal loss", async ({ page }) => {
+  test("prying open the panel is a game over", async ({ page }) => {
     await choose(page, /Pry open the lift/);
-    await expect(page).toHaveURL(/#step_terminal_loss$/);
+    await expect(page).toHaveURL(/#step_game_over$/);
   });
 
   test("works by keyboard: choose the option, tab to the field, type, press Enter", async ({ page }) => {

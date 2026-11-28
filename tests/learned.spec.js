@@ -20,7 +20,7 @@ test.describe("What did we learn page", () => {
     }
     await expect(page.getByRole("link", { name: "What did we learn?" })).toBeVisible();
 
-    await page.goto("/#step_terminal_loss");
+    await page.goto("/#step_game_over");
     await expect(page.locator("#learned-link")).toHaveCount(0);
     await expect(page.locator("footer").getByRole("link", { name: /learn/i })).toHaveCount(0);
   });

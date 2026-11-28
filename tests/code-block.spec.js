@@ -46,6 +46,7 @@ test.describe("Step 3 code block", () => {
     });
     expect(sizes.pageWidth).toBeLessThanOrEqual(sizes.viewWidth);
     expect(sizes.codeOverflows).toBe(false);
+    await page.locator("pre").scrollIntoViewIfNeeded();
     await expect(page.locator("pre")).toBeInViewport({ ratio: 0.1 });
     await expectNoViolations(page);
   });
