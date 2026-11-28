@@ -7,7 +7,7 @@ const steps = [
   { good: /Use the unattended ID badge/, bad: /Force or jam/ },
   { good: { code: "101074" }, bad: /Pry open the lift/ },
   { good: /Switch the display to high contrast/, bad: /Let go of the handrail/ },
-  { good: /Submit accurate risk reporting/, bad: /Force-override/ },
+  { good: { report: "A lift override code was hardcoded" }, bad: { report: "No issues found" } },
   { good: /Ask the person to turn their badge around/, bad: /Accept the backwards badge/ },
 ];
 

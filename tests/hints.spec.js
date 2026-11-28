@@ -64,7 +64,7 @@ test.describe("Hints", () => {
       /Use the unattended ID badge/,
       { code: "101074" },
       /Switch the display to high contrast/,
-      /Submit accurate risk reporting/,
+      { report: "A lift override code was hardcoded" },
     ];
     for (const answer of advance) {
       await choose(page, answer);

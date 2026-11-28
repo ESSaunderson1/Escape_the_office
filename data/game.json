@@ -160,30 +160,50 @@
       "id": "step_5",
       "stepNumber": 5,
       "hint": ["hint text"],
-      "title": "Risk Reporting & The Boss's Black Coffee",
-      "laptopPrompt": "At the vending machine, your laptop asks you to submit accurate risk reporting before dispensing the boss's order – black coffee – covering the cyber, security, and accessibility issues found so far.",
+      "title": "Risk Reporting & The CDTO's Favourite Drink",
+      "laptopPrompt": "At the vending machine, your laptop asks you to submit a risk report before it dispenses the CDTO's favourite drink. Three example reports are on screen. Read all three, then choose the one to submit.",
+      "reportCardTitle": "Report",
+      "reportSubmitLabel": "Submit Report",
       "options": [
         {
           "id": "s5_opt_1",
-          "label": "Submit accurate risk reporting covering the security and accessibility findings and select black coffee.",
+          "report": {
+            "rows": [
+              { "key": "Phishing link", "value": "A phishing link was clicked by accident. It was reported late, after the white-hat prompt appeared." },
+              { "key": "Physical access", "value": "An unattended ID badge on a desk opened the access-control door. Badges should never be left unattended." },
+              { "key": "Exposed code", "value": "A lift override code was hardcoded in code leaked to a public repository. Secrets must be removed and rotated." },
+              { "key": "Accessibility", "value": "Low-contrast text on the display fails WCAG 2.2 AA (1.4.3 Contrast) and left directions hard to read." }
+            ]
+          },
           "outcome": "advance",
           "nextStepId": "step_6",
-          "feedback": "An accurate risk report was the right thing to submit: it gives decision makers the real picture of the security and accessibility risks. It is logged and the vending machine dispenses a hot black coffee. You're ready for the final handover.",
+          "feedback": "An accurate risk report was the right thing to submit: it gives decision makers the real picture of the security and accessibility risks. It is logged and the vending machine dispenses the CDTO's favourite drink. You're ready for the final handover.",
           "didRight": "You submitted an accurate risk report covering security and accessibility."
         },
         {
           "id": "s5_opt_2",
-          "label": "Submit a vague one-line note or select a latte/tea instead of black coffee.",
+          "report": {
+            "rows": [
+              { "key": "Summary", "value": "A few things went wrong on the way here. Someone should probably take a look at it." }
+            ]
+          },
           "outcome": "retry",
           "nextStepId": null,
-          "feedback": "The order doesn't go through, because the risk report was incomplete or the wrong drink was chosen. Try again with a complete report and the right drink."
+          "feedback": "The machine rejects the report: one vague line doesn't give anyone enough detail to act on. A good report says what was found, where it was found and why it matters."
         },
         {
           "id": "s5_opt_3",
-          "label": "Force-override the dispenser or enter false risk data to speed things up.",
+          "report": {
+            "rows": [
+              { "key": "Phishing link", "value": "No issues found." },
+              { "key": "Physical access", "value": "No issues found." },
+              { "key": "Exposed code", "value": "No issues found." },
+              { "key": "Accessibility", "value": "No issues found." }
+            ]
+          },
           "outcome": "terminal_loss",
           "nextStepId": "step_game_over",
-          "feedback": "Bypassing the dispenser or falsifying risk data triggers a compliance lockout."
+          "feedback": "The report says there were no issues, but you know there were several. Falsifying a risk report triggers a compliance lockout."
         }
       ]
     },
@@ -192,22 +212,22 @@
       "stepNumber": 6,
       "hint": ["hint text"],
       "title": "The Backwards Badge & The CDTO",
-      "laptopPrompt": "By the vending machine, a figure steps forward wearing a badge flipped backwards so you can't see the front. You hold the black coffee and your risk report – and discover this is the Chief Digital & Technology Officer (CDTO), who holds the master key to free the security team and reset all systems.",
+      "laptopPrompt": "By the vending machine, a figure steps forward wearing a badge flipped backwards so you can't see the front. You hold the CDTO's favourite drink and your risk report – and discover this is the Chief Digital & Technology Officer (CDTO), who holds the master key to free the security team and reset all systems.",
       "options": [
         {
           "id": "s6_opt_1",
-          "label": "Ask the person to turn their badge around so you can verify it, then serve the black coffee and share your risk report so the CDTO can use the master key.",
+          "label": "Ask the person to turn their badge around so you can verify it, then hand over the CDTO's favourite drink and share your risk report so the CDTO can use the master key.",
           "outcome": "advance",
           "nextStepId": "step_win",
-          "feedback": "Asking to see the badge the right way round was the right check: you verify who you are dealing with before sharing anything sensitive. Once verified, the CDTO takes the black coffee and your risk findings, uses the master key to release the security team, and resets all building and IT systems.",
+          "feedback": "Asking to see the badge the right way round was the right check: you verify who you are dealing with before sharing anything sensitive. Once verified, the CDTO takes the favourite drink and your risk findings, uses the master key to release the security team, and resets all building and IT systems.",
           "didRight": "You asked the CDTO to turn the badge round to verify them before handing anything over."
         },
         {
           "id": "s6_opt_2",
-          "label": "Offer the wrong drink or hold back your risk report.",
+          "label": "Reassure the CDTO that everything checked out and there were no issues to report.",
           "outcome": "retry",
           "nextStepId": null,
-          "feedback": "The CDTO holds off until the black coffee and complete risk findings are provided. Try again."
+                    "feedback": "The CDTO isn't convinced: you found plenty to report on the way here. Be open about your findings and try again."
         },
         {
           "id": "s6_opt_3",
@@ -231,7 +251,7 @@
       "id": "step_win",
       "type": "win",
       "title": "Escape Room Complete: Systems Restored",
-      "laptopPrompt": "With the backwards badge checked, the black coffee served, and your risk report delivered, the CDTO uses the master key to unlock the security team and restore the building and IT systems. Everyone is safe and sound.",
+      "laptopPrompt": "With the backwards badge checked, the favourite drink handed over, and your risk report delivered, the CDTO uses the master key to unlock the security team and restore the building and IT systems. Everyone is safe and sound.",
       "allowBack": true,
       "allowForward": false,
       "primaryAction": "Start from the beginning",
@@ -260,7 +280,7 @@
       { "stepId": "step_2", "heading": "Step 2: The Access-Control Door & Unattended Badge", "text": "Placeholder: what we learned from this step." },
       { "stepId": "step_3", "heading": "Step 3: Lift Keypad & Exposed C# Code", "text": "Placeholder: what we learned from this step." },
       { "stepId": "step_4", "heading": "Step 4: Pitch-Black Lower Ground Floor & Screen Contrast", "text": "Placeholder: what we learned from this step." },
-      { "stepId": "step_5", "heading": "Step 5: Risk Reporting & The Boss's Black Coffee", "text": "Placeholder: what we learned from this step." },
+      { "stepId": "step_5", "heading": "Step 5: Risk Reporting & The CDTO's Favourite Drink", "text": "Placeholder: what we learned from this step." },
       { "stepId": "step_6", "heading": "Step 6: The Backwards Badge & The CDTO", "text": "Placeholder: what we learned from this step." }
     ]
   }
