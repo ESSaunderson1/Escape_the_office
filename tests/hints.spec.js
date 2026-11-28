@@ -30,10 +30,11 @@ test.describe("Hints", () => {
     await expect(page.locator("details#hint")).not.toHaveAttribute("open", "");
   });
 
-  test("an open hint survives a retry but resets on the next step", async ({ page }) => {
+  test("an open hint resets after a wrong answer and on the next step", async ({ page }) => {
     await page.getByText("Need a hint?").click();
     await choose(page, /Post in the team chat/);
-    await expect(page.locator("details#hint")).toHaveAttribute("open", "");
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(page.locator("details#hint")).not.toHaveAttribute("open", "");
     await choose(page, /Inspect what triggered/);
     await expect(page.locator("details#hint")).not.toHaveAttribute("open", "");
   });

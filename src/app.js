@@ -28,8 +28,12 @@ function goTo(stepId) {
   render();
 }
 
-// Feedback from the choice that led to the current screen (advance or terminal loss)
+// Feedback from the choice that led to the current screen (the "why it was right" text)
 let arrivalFeedback = null;
+// What went wrong, carried to the Oops and Game over screens
+let arrivalOops = null;
+let arrivalGameOver = null;
+const OOPS_ID = "oops";
 
 function setFeedback(text) {
   const region = document.getElementById("feedback");
@@ -73,12 +77,84 @@ function choose(option, form) {
     return;
   }
   if (option.outcome === "retry") {
-    form.reset();
-    setFeedback(option.feedback);
+    goToOops(option.feedback);
     return;
   }
-  arrivalFeedback = option.feedback;
+  if (option.outcome === "terminal_loss") arrivalGameOver = option.feedback;
+  else arrivalFeedback = option.feedback;
   goTo(option.nextStepId);
+}
+
+// Wrong-but-recoverable answers get their own screen. It is a history entry, so Back returns to the step
+function goToOops(text) {
+  arrivalOops = text;
+  goTo(OOPS_ID);
+}
+
+function renderOops() {
+  const copy = game.oops;
+  const heading = el("h1", "govuk-heading-xl", copy.title);
+  heading.id = "step-title";
+  heading.tabIndex = -1;
+
+  const button = el("button", "govuk-button govuk-button--secondary", copy.backLabel);
+  button.type = "button";
+  button.dataset.module = "govuk-button";
+  button.addEventListener("click", () => {
+    if (position > 0) history.back();
+    else goTo(START_ID);
+  });
+
+  gameEl.replaceChildren(
+    heading,
+    el("p", "govuk-body", copy.intro),
+    el("h2", "govuk-heading-m", copy.wentWrongHeading),
+    el("div", "govuk-inset-text", arrivalOops || copy.fallback),
+    button
+  );
+}
+
+// What the player got right is read from the route they took, leaving out the step they just failed
+function correctChoicesSoFar() {
+  const done = [];
+  for (let index = 0; index < position - 1; index += 1) {
+    const step = game.steps[visited[index]];
+    if (!step) continue;
+    const correct = step.options.find((option) => option.outcome === "advance" || option.codeEntry);
+    const text = correct?.didRight || correct?.codeEntry?.correct.didRight;
+    if (text && !done.includes(text)) done.push(text);
+  }
+  return done;
+}
+
+function renderGameOver(ending) {
+  const heading = el("h1", "govuk-heading-xl", ending.title);
+  heading.id = "step-title";
+  heading.tabIndex = -1;
+
+  const right = correctChoicesSoFar();
+  const rightBlock = right.length
+    ? (() => {
+        const list = el("ul", "govuk-list govuk-list--bullet");
+        right.forEach((text) => list.append(el("li", "", text)));
+        return list;
+      })()
+    : el("p", "govuk-body", ending.noProgressText);
+
+  const button = el("button", "govuk-button", ending.primaryAction);
+  button.type = "button";
+  button.dataset.module = "govuk-button";
+  button.addEventListener("click", () => goTo(START_ID));
+
+  gameEl.replaceChildren(
+    heading,
+    el("p", "govuk-body", ending.laptopPrompt),
+    el("h2", "govuk-heading-m", ending.didRightHeading),
+    rightBlock,
+    el("h2", "govuk-heading-m", ending.wentWrongHeading),
+    el("div", "govuk-inset-text", arrivalGameOver || ending.fallbackWentWrong),
+    button
+  );
 }
 
 const FORWARD_ID = "go_forward";
@@ -98,7 +174,8 @@ function renderBackLink(stepId) {
   slot.replaceChildren();
   const ending = game.endings[stepId];
   const allowed = ending ? ending.allowBack : game.rules.allowBackForwardOnActiveSteps;
-  if (position === 0 || !allowed || stepId === START_ID) return;
+  // The oops screen has its own Back button
+  if (position === 0 || !allowed || stepId === START_ID || stepId === OOPS_ID) return;
   const link = el("a", "govuk-back-link", "Back");
   link.href = "#";
   link.addEventListener("click", (event) => {
@@ -192,7 +269,15 @@ function renderStep(stepId) {
     renderStart();
     return;
   }
+  if (stepId === OOPS_ID) {
+    renderOops();
+    return;
+  }
   const ending = game.endings[stepId];
+  if (ending?.type === "game_over") {
+    renderGameOver(ending);
+    return;
+  }
   if (ending) {
     renderEnding(ending);
     return;
@@ -220,7 +305,7 @@ function renderStep(stepId) {
   radios.dataset.module = "govuk-radios";
 
   const options = [...step.options];
-  if (position < furthest && game.rules.allowBackForwardOnActiveSteps) {
+  if (position < furthest && game.rules.allowBackForwardOnActiveSteps && visited[position + 1] !== OOPS_ID) {
     options.push(forwardOption());
   }
   options.forEach((option, index) => {
@@ -337,8 +422,7 @@ function submitCode(entry, form) {
     goTo(entry.correct.nextStepId);
     return;
   }
-  form.reset();
-  setFeedback(entry.wrong.feedback);
+  goToOops(entry.wrong.feedback);
 }
 
 function clearErrors() {
@@ -397,6 +481,8 @@ function render(moveFocus = true) {
   renderStep(stepId);
   // Back/Forward and manual URL changes must not replay old feedback
   arrivalFeedback = null;
+  arrivalOops = null;
+  arrivalGameOver = null;
   const heading = document.getElementById("step-title");
   if (moveFocus && heading) heading.focus();
 }
