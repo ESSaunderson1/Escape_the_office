@@ -60,17 +60,17 @@
 
 /* Step 5: card and its radio share one outer border so each radio clearly belongs
    to the report above it, with a larger gap before the next group. */
-.risk-report-group {
+.issue-report-group {
   margin-bottom: 40px;
   padding: 15px 15px 5px;
   border: 2px solid #505a5f;
 }
 
-.risk-report-group .risk-report {
+.issue-report-group .issue-report {
   margin-bottom: 15px;
 }
 
-.risk-report-group .govuk-radios__item {
+.issue-report-group .govuk-radios__item {
   margin-bottom: 10px;
 }
 

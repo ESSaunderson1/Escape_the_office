@@ -26,6 +26,15 @@ async function init() {
     const nodes = [heading, el("p", "govuk-body", learned.intro)];
     for (const section of learned.sections) {
       nodes.push(el("h2", "govuk-heading-m", section.heading), el("p", "govuk-body", section.text));
+      if (section.link) {
+        const link = el("a", "govuk-link", section.link.text);
+        link.href = section.link.href;
+        link.target = "_blank";
+        link.rel = "noreferrer noopener";
+        const paragraph = el("p", "govuk-body");
+        paragraph.append(link);
+        nodes.push(paragraph);
+      }
     }
     container.replaceChildren(...nodes);
   } catch (error) {
