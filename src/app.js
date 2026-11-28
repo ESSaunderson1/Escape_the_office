@@ -360,6 +360,7 @@ function renderStep(stepId) {
   }
   options.forEach((option, index) => {
     const item = el("div", "govuk-radios__item");
+    let reportGroup = null;
     const input = el("input", "govuk-radios__input");
     input.type = "radio";
     input.name = "option";
@@ -373,12 +374,18 @@ function renderStep(stepId) {
       const card = reportCard(option.report, `${step.reportCardTitle} ${letter}`, `report-${index + 1}`);
       input.setAttribute("aria-describedby", card.id);
       labelText = `${step.reportSubmitLabel} ${letter}`;
-      radios.append(card);
+      reportGroup = el("div", "risk-report-group");
+      reportGroup.append(card);
     }
     const label = el("label", "govuk-label govuk-radios__label", labelText);
     label.htmlFor = input.id;
     item.append(input, label);
-    radios.append(item);
+    if (reportGroup) {
+      reportGroup.append(item);
+      radios.append(reportGroup);
+    } else {
+      radios.append(item);
+    }
     if (option.codeEntry) radios.append(codeField(option.codeEntry));
   });
 
