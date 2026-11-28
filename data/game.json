@@ -129,7 +129,7 @@
       "lowContrastChallenge": {
         "wcagCriterion": "1.4.3 Contrast (Minimum) - WCAG 2.2 AA",
         "switchLabel": "Switch display to high contrast",
-        "faintMessage": "Follow the handrail past the pillar to locate the vending machine and log the risk report."
+        "faintMessage": "Follow the handrail past the pillar to locate the vending machine and log the issue report."
       },
       "options": [
         {
@@ -160,8 +160,8 @@
       "id": "step_5",
       "stepNumber": 5,
       "hint": ["hint text"],
-      "title": "Risk Reporting & The CDTO's Favourite Drink",
-      "laptopPrompt": "At the vending machine, your laptop asks you to submit a risk report before it dispenses the CDTO's favourite drink. Three example reports are on screen. Read all three, then choose the one to submit.",
+      "title": "Issue Reporting & The CDTO's Favourite Drink",
+      "laptopPrompt": "At the vending machine, your laptop asks you to submit an issue report before it dispenses the CDTO's favourite drink. Three example reports are on screen. Read all three, then choose the one to submit.",
       "reportCardTitle": "Report",
       "reportSubmitLabel": "Submit Report",
       "options": [
@@ -169,16 +169,16 @@
           "id": "s5_opt_1",
           "report": {
             "rows": [
-              { "key": "Phishing link", "value": "A phishing link was clicked by accident. It was reported late, after the white-hat prompt appeared." },
-              { "key": "Physical access", "value": "An unattended ID badge on a desk opened the access-control door. Badges should never be left unattended." },
-              { "key": "Exposed code", "value": "A lift override code was hardcoded in code leaked to a public repository. Secrets must be removed and rotated." },
-              { "key": "Accessibility", "value": "Low-contrast text on the display fails WCAG 2.2 AA (1.4.3 Contrast) and left directions hard to read." }
+              { "key": "Phishing link", "rating": "Amber", "value": "A phishing link was clicked by accident. It was reported late, after the white-hat prompt appeared." },
+              { "key": "Physical access", "rating": "Red", "value": "An unattended ID badge on a desk opened the access-control door. Badges should never be left unattended." },
+              { "key": "Exposed code", "rating": "Red", "value": "A lift override code was hardcoded in code leaked to a public repository. Secrets must be removed and rotated." },
+              { "key": "Accessibility", "rating": "Amber", "value": "Low-contrast text on the display fails WCAG 2.2 AA (1.4.3 Contrast) and left directions hard to read." }
             ]
           },
           "outcome": "advance",
           "nextStepId": "step_6",
-          "feedback": "An accurate risk report was the right thing to submit: it gives decision makers the real picture of the security and accessibility risks. It is logged and the vending machine dispenses the CDTO's favourite drink. You're ready for the final handover.",
-          "didRight": "You submitted an accurate risk report covering security and accessibility."
+          "feedback": "An accurate issue report was the right thing to submit: it gives decision makers the real picture of the security and accessibility issues, each with a rating. It is logged and the vending machine dispenses the CDTO's favourite drink. You're ready for the final handover.",
+          "didRight": "You submitted an accurate issue report covering security and accessibility."
         },
         {
           "id": "s5_opt_2",
@@ -189,21 +189,21 @@
           },
           "outcome": "retry",
           "nextStepId": null,
-          "feedback": "The machine rejects the report: one vague line doesn't give anyone enough detail to act on. A good report says what was found, where it was found and why it matters."
+          "feedback": "The machine rejects the report: one vague line, with no rating, doesn't give anyone enough detail to act on. A good report says what was found, how serious it is (Red, Amber or Green) and why it matters."
         },
         {
           "id": "s5_opt_3",
           "report": {
             "rows": [
-              { "key": "Phishing link", "value": "No issues found." },
-              { "key": "Physical access", "value": "No issues found." },
-              { "key": "Exposed code", "value": "No issues found." },
-              { "key": "Accessibility", "value": "No issues found." }
+              { "key": "Phishing link", "rating": "Green", "value": "No issues found." },
+              { "key": "Physical access", "rating": "Green", "value": "No issues found." },
+              { "key": "Exposed code", "rating": "Green", "value": "No issues found." },
+              { "key": "Accessibility", "rating": "Green", "value": "No issues found." }
             ]
           },
           "outcome": "terminal_loss",
           "nextStepId": "step_game_over",
-          "feedback": "The report says there were no issues, but you know there were several. Falsifying a risk report triggers a compliance lockout."
+          "feedback": "The report rates everything Green and says there were no issues, but you know there were several. Falsifying an issue report triggers a compliance lockout."
         }
       ]
     },
@@ -212,14 +212,14 @@
       "stepNumber": 6,
       "hint": ["hint text"],
       "title": "The Backwards Badge & The CDTO",
-      "laptopPrompt": "By the vending machine, a figure steps forward wearing a badge flipped backwards so you can't see the front. You hold the CDTO's favourite drink and your risk report – and discover this is the Chief Digital & Technology Officer (CDTO), who holds the master key to free the security team and reset all systems.",
+      "laptopPrompt": "By the vending machine, a figure steps forward wearing a badge flipped backwards so you can't see the front. You hold the CDTO's favourite drink and your issue report – and discover this is the Chief Digital & Technology Officer (CDTO), who holds the master key to free the security team and reset all systems.",
       "options": [
         {
           "id": "s6_opt_1",
-          "label": "Ask the person to turn their badge around so you can verify it, then hand over the CDTO's favourite drink and share your risk report so the CDTO can use the master key.",
+          "label": "Ask the person to turn their badge around so you can verify it, then hand over the CDTO's favourite drink and share your issue report so the CDTO can use the master key.",
           "outcome": "advance",
           "nextStepId": "step_win",
-          "feedback": "Asking to see the badge the right way round was the right check: you verify who you are dealing with before sharing anything sensitive. Once verified, the CDTO takes the favourite drink and your risk findings, uses the master key to release the security team, and resets all building and IT systems.",
+          "feedback": "Asking to see the badge the right way round was the right check: you verify who you are dealing with before sharing anything sensitive. Once verified, the CDTO takes the favourite drink and your issue findings, uses the master key to release the security team, and resets all building and IT systems.",
           "didRight": "You asked the CDTO to turn the badge round to verify them before handing anything over."
         },
         {
@@ -251,7 +251,7 @@
       "id": "step_win",
       "type": "win",
       "title": "Escape Room Complete: Systems Restored",
-      "laptopPrompt": "With the backwards badge checked, the favourite drink handed over, and your risk report delivered, the CDTO uses the master key to unlock the security team and restore the building and IT systems. Everyone is safe and sound.",
+      "laptopPrompt": "With the backwards badge checked, the favourite drink handed over, and your issue report delivered, the CDTO uses the master key to unlock the security team and restore the building and IT systems. Everyone is safe and sound.",
       "allowBack": true,
       "allowForward": false,
       "primaryAction": "Start from the beginning",
@@ -280,7 +280,7 @@
       { "stepId": "step_2", "heading": "Step 2: The Access-Control Door & Unattended Badge", "text": "Placeholder: what we learned from this step." },
       { "stepId": "step_3", "heading": "Step 3: Lift Keypad & Exposed C# Code", "text": "Placeholder: what we learned from this step." },
       { "stepId": "step_4", "heading": "Step 4: Pitch-Black Lower Ground Floor & Screen Contrast", "text": "Placeholder: what we learned from this step." },
-      { "stepId": "step_5", "heading": "Step 5: Risk Reporting & The CDTO's Favourite Drink", "text": "Placeholder: what we learned from this step." },
+      { "stepId": "step_5", "heading": "Step 5: Issue Reporting & The CDTO's Favourite Drink", "text": "A good issue report gives each issue a rating (Red, Amber or Green), says what was found and why it matters, and gives enough detail for someone to act on. The ratings in this game are our own teaching choice. Phishing link is Amber: it was clicked, but nothing was lost. Physical access is Red: a secure door was opened with an unattended badge. Exposed code is Red: a secret was published in a public place. Accessibility is Amber: the problem is real, but easy to fix. The approach to reporting here is drawn from the Orange Book, the government's guidance on risk management, which is good practice and not a rule.", "link": { "text": "The Orange Book (opens in new tab)", "href": "https://www.gov.uk/government/publications/orange-book" } },
       { "stepId": "step_6", "heading": "Step 6: The Backwards Badge & The CDTO", "text": "Placeholder: what we learned from this step." }
     ]
   }

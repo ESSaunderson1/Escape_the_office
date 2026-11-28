@@ -374,7 +374,7 @@ function renderStep(stepId) {
       const card = reportCard(option.report, `${step.reportCardTitle} ${letter}`, `report-${index + 1}`);
       input.setAttribute("aria-describedby", card.id);
       labelText = `${step.reportSubmitLabel} ${letter}`;
-      reportGroup = el("div", "risk-report-group");
+      reportGroup = el("div", "issue-report-group");
       reportGroup.append(card);
     }
     const label = el("label", "govuk-label govuk-radios__label", labelText);
@@ -437,9 +437,11 @@ function renderStep(stepId) {
 
 const CODE_CONDITIONAL_ID = "code-conditional";
 
+const RATING_COLOURS = { Red: "red", Amber: "orange", Green: "green" };
+
 // GOV.UK summary card, so each example report is real text that screen readers and zoom can use
 function reportCard(report, title, id) {
-  const card = el("div", "govuk-summary-card risk-report");
+  const card = el("div", "govuk-summary-card issue-report");
   card.id = id;
   const titleWrapper = el("div", "govuk-summary-card__title-wrapper");
   titleWrapper.append(el("h3", "govuk-summary-card__title", title));
@@ -447,7 +449,16 @@ function reportCard(report, title, id) {
   const list = el("dl", "govuk-summary-list");
   report.rows.forEach((row) => {
     const entry = el("div", "govuk-summary-list__row");
-    entry.append(el("dt", "govuk-summary-list__key", row.key), el("dd", "govuk-summary-list__value", row.value));
+    const value = el("dd", "govuk-summary-list__value");
+    if (row.rating) {
+      // The word is always shown, so the rating never relies on colour alone
+      const tag = el("strong", `govuk-tag govuk-tag--${RATING_COLOURS[row.rating]}`);
+      tag.append(el("span", "govuk-visually-hidden", "Rating: "), row.rating);
+      value.append(tag, el("span", "govuk-!-display-block govuk-!-margin-top-1", row.value));
+    } else {
+      value.textContent = row.value;
+    }
+    entry.append(el("dt", "govuk-summary-list__key", row.key), value);
     list.append(entry);
   });
   content.append(list);

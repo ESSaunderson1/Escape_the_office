@@ -15,7 +15,7 @@ async function choose(page, answer) {
     await page.getByRole("radio", { name: "Type a code into the lift keypad." }).check();
     await page.getByLabel("Lift keypad code").fill(answer.code);
   } else if (answer && answer.report !== undefined) {
-    const id = await page.locator(".risk-report", { hasText: answer.report }).getAttribute("id");
+    const id = await page.locator(".issue-report", { hasText: answer.report }).getAttribute("id");
     await page.locator(`input[aria-describedby="${id}"]`).check();
   } else {
     await page.getByRole("radio", { name: answer }).check();
