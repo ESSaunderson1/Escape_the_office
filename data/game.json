@@ -255,6 +255,9 @@
       "allowBack": true,
       "allowForward": false,
       "primaryAction": "Start from the beginning",
+      "congratulationsHeading": "Congratulations, you saved the building",
+      "congratulations": "You spotted the phishing link, protected the door, kept a secret out of public code, made the screen readable, reported the issues honestly and checked who you were handing things to. Well done.",
+      "certificateLinkLabel": "Get your certificate",
       "learnedLinkLabel": "What did we learn?"
     },
     "step_game_over": {
@@ -270,6 +273,29 @@
       "allowForward": false,
       "primaryAction": "Start from the beginning"
     }
+  },
+  "certificate": {
+    "title": "Your certificate",
+    "intro": "Enter your name if you would like it printed on your certificate. Your name stays in this browser and is not saved or sent anywhere.",
+    "backLabel": "Back to the end of the game",
+    "nameLabel": "Name to print on the certificate",
+    "nameHint": "This is optional",
+    "printLabel": "Print this certificate",
+    "defaultName": "an Escape Room graduate",
+    "heading": "Certificate of Completion",
+    "awardedPrefix": "This certificate is awarded to",
+    "completed": "for completing the Escape the Office cyber and accessibility escape room",
+    "skillsHeading": "Skills shown",
+    "skills": [
+      "Spotting and reporting a phishing link",
+      "Protecting physical access and unattended badges",
+      "Keeping secrets out of public code",
+      "Making screens readable with enough colour contrast",
+      "Writing an accurate, rated issue report",
+      "Verifying who you are talking to before sharing information"
+    ],
+    "signatureName": "Mixie Pabranch",
+    "signatureTitle": "Chief Digital & Technology Officer"
   },
   "learned": {
     "title": "What did we learn?",

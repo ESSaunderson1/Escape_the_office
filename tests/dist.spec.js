@@ -48,6 +48,7 @@ test.describe("dist build served from a sub-folder", () => {
   for (const [name, heading] of [
     ["", /Cyber & Accessibility Escape Room|Escape the Office/],
     ["learned.html", /What did we learn\?/],
+    ["certificate.html", /Your certificate/],
     ["accessibility.html", /Accessibility/],
   ]) {
     test(`${name || "index.html"} loads with no failed requests and GOV.UK styling`, async ({ page }) => {
@@ -74,7 +75,7 @@ test.describe("dist build served from a sub-folder", () => {
   });
 
   test("no page points back into node_modules", async () => {
-    for (const page of ["index.html", "learned.html", "accessibility.html"]) {
+    for (const page of ["index.html", "learned.html", "certificate.html", "accessibility.html"]) {
       expect(fs.readFileSync(path.join(dist, page), "utf8")).not.toMatch(/(href|src)="[^"]*node_modules/);
     }
   });
