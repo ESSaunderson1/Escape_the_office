@@ -58,6 +58,22 @@
   box-shadow: inset 0 0 0 2px #0b0c0c;
 }
 
+/* Step 5: card and its radio share one outer border so each radio clearly belongs
+   to the report above it, with a larger gap before the next group. */
+.risk-report-group {
+  margin-bottom: 40px;
+  padding: 15px 15px 5px;
+  border: 2px solid #505a5f;
+}
+
+.risk-report-group .risk-report {
+  margin-bottom: 15px;
+}
+
+.risk-report-group .govuk-radios__item {
+  margin-bottom: 10px;
+}
+
 /* Step 4: this message deliberately fails WCAG 1.4.3 (about 1.7:1) until the
    high contrast switch is on. It is the only intentional failure in the game. */
 .low-contrast-message {
