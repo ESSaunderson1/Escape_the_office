@@ -11,7 +11,14 @@
   },
   "startStepId": "step_1",
   "start": {
-    "intro": "The office lights go out. Downstairs, the security team is safe behind locked doors with full facilities. Every other laptop displays \"You have been hacked\", while yours alone reads \"You have been selected.\"",
+    "paragraphs": [
+      "You are checking your emails and see one that looks like it might be a phish or scam. You start to move your mouse towards the button to report the message, but just as you are ready to click, a mysterious figure brushes against your chair and knocks you towards a link in the email.",
+      "You accidentally clicked the link.",
+      "The office lights go out. All the access control doors lock.",
+      "Floor by floor the same happens, all the way down to the security team in the basement. You peer around, looks like no one knows what is going on, but everyone can still get to a teapoint or the loo.",
+      "Every other laptop in the building shows the same message: \"You have been hacked.\"",
+      "Yours says something different: \"You have been selected.\""
+    ],
     "question": "Are you up for the challenge?",
     "buttonLabel": "Start"
   },
