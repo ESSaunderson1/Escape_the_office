@@ -7,7 +7,7 @@ const winningAnswers = [
   /Use the unattended ID badge/,
   { code: "101074" },
   /Switch the display to high contrast/,
-  /Submit accurate risk reporting/,
+  { report: "A lift override code was hardcoded" },
   /Ask the person to turn their badge around/,
 ];
 

@@ -366,7 +366,16 @@ function renderStep(stepId) {
     input.id = `option-${index + 1}`;
     input.value = option.id;
     if (option.codeEntry) input.setAttribute("aria-controls", CODE_CONDITIONAL_ID);
-    const label = el("label", "govuk-label govuk-radios__label", option.label);
+    let labelText = option.label;
+    if (option.report) {
+      // Letters follow the order on screen, so shuffling never shows "Report C" first
+      const letter = String.fromCharCode(65 + index);
+      const card = reportCard(option.report, `${step.reportCardTitle} ${letter}`, `report-${index + 1}`);
+      input.setAttribute("aria-describedby", card.id);
+      labelText = `${step.reportSubmitLabel} ${letter}`;
+      radios.append(card);
+    }
+    const label = el("label", "govuk-label govuk-radios__label", labelText);
     label.htmlFor = input.id;
     item.append(input, label);
     radios.append(item);
@@ -420,6 +429,24 @@ function renderStep(stepId) {
 }
 
 const CODE_CONDITIONAL_ID = "code-conditional";
+
+// GOV.UK summary card, so each example report is real text that screen readers and zoom can use
+function reportCard(report, title, id) {
+  const card = el("div", "govuk-summary-card risk-report");
+  card.id = id;
+  const titleWrapper = el("div", "govuk-summary-card__title-wrapper");
+  titleWrapper.append(el("h3", "govuk-summary-card__title", title));
+  const content = el("div", "govuk-summary-card__content");
+  const list = el("dl", "govuk-summary-list");
+  report.rows.forEach((row) => {
+    const entry = el("div", "govuk-summary-list__row");
+    entry.append(el("dt", "govuk-summary-list__key", row.key), el("dd", "govuk-summary-list__value", row.value));
+    list.append(entry);
+  });
+  content.append(list);
+  card.append(titleWrapper, content);
+  return card;
+}
 
 // A plain text field (not type="number"), as the GOV.UK Design System advises
 function codeField(entry) {
