@@ -4,7 +4,6 @@ A DfE-themed cyber security and accessibility escape room, built with plain HTML
 
 - GOV.UK Frontend and the DfE rebrand
 - Playwright and axe-core for automated WCAG 2.2 AA testing
-- Github Copilot
 
 ## About
 
