@@ -92,24 +92,28 @@
       "options": [
         {
           "id": "s3_opt_1",
-          "label": "Enter \"10-10-74\" into the lift keypad to wake up the lift buttons.",
-          "outcome": "advance",
-          "nextStepId": "step_4",
-          "feedback": "The lift buttons light up and accept the override code – proving how risky hardcoded secrets in public repositories can be. You head to the lower ground floor."
-        },
-        {
-          "id": "s3_opt_2",
-          "label": "Try a generic guess like \"1234\" or \"0000\" on the keypad.",
-          "outcome": "retry",
-          "nextStepId": null,
-          "feedback": "Wrong option: the keypad rejects the guess and the buttons stay dead. Go back and check the clue on your laptop."
-        },
-        {
-          "id": "s3_opt_3",
           "label": "Pry open the lift control panel or pull emergency power breakers.",
           "outcome": "terminal_loss",
           "nextStepId": "step_terminal_loss",
           "feedback": "Terminal loss: tampering with the lift controls triggers a fault lock and ends the attempt. You can only start from the beginning."
+        },
+        {
+          "id": "s3_opt_2",
+          "label": "Type a code into the lift keypad.",
+          "codeEntry": {
+            "label": "Lift keypad code",
+            "hint": "Numbers only.",
+            "answer": "101074",
+            "emptyError": "Enter a code",
+            "nonNumberError": "Enter numbers only",
+            "correct": {
+              "nextStepId": "step_4",
+              "feedback": "The lift buttons light up and accept the override code – proving how risky hardcoded secrets in public repositories can be. You head to the lower ground floor."
+            },
+            "wrong": {
+              "feedback": "Wrong number: the keypad rejects the code and the buttons stay dead. Check the clue on your laptop and try again."
+            }
+          }
         }
       ]
     },

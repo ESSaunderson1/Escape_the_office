@@ -8,7 +8,7 @@ async function reachStep4(page) {
   await startGame(page);
   await choose(page, /Inspect what triggered/);
   await choose(page, /Use the unattended ID badge/);
-  await choose(page, /Enter "10-10-74"/);
+  await choose(page, { code: "101074" });
   await expect(page).toHaveURL(/#step_4$/);
 }
 
@@ -77,7 +77,7 @@ test.describe("Step 4 low-contrast challenge", () => {
   test("the switch resets to off when you leave and return", async ({ page }) => {
     await page.getByRole("switch").check();
     await page.getByRole("link", { name: "Back" }).click();
-    await choose(page, /Enter "10-10-74"/);
+    await choose(page, { code: "101074" });
     await expect(page.getByRole("switch")).not.toBeChecked();
   });
 

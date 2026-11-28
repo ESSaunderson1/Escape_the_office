@@ -216,7 +216,7 @@ function renderStep(stepId) {
   const fieldset = el("fieldset", "govuk-fieldset");
   const legend = el("legend", "govuk-fieldset__legend govuk-fieldset__legend--m");
   legend.append(el("h2", "govuk-fieldset__heading", "Make a selection"));
-  const radios = el("div", "govuk-radios");
+  const radios = el("div", "govuk-radios govuk-radios--conditional");
   radios.dataset.module = "govuk-radios";
 
   const options = [...step.options];
@@ -230,11 +230,23 @@ function renderStep(stepId) {
     input.name = "option";
     input.id = `option-${index + 1}`;
     input.value = option.id;
+    if (option.codeEntry) input.setAttribute("aria-controls", CODE_CONDITIONAL_ID);
     const label = el("label", "govuk-label govuk-radios__label", option.label);
     label.htmlFor = input.id;
     item.append(input, label);
     radios.append(item);
+    if (option.codeEntry) radios.append(codeField(option.codeEntry));
   });
+
+  // GOV.UK's script only wakes up elements that exist at page load, so the reveal is done here
+  const showCodeFieldWhenChosen = () => {
+    const owner = radios.querySelector("[aria-controls]");
+    if (!owner) return;
+    radios
+      .querySelector(".govuk-radios__conditional")
+      .classList.toggle("govuk-radios__conditional--hidden", !owner.checked);
+  };
+  radios.addEventListener("change", showCodeFieldWhenChosen);
 
   fieldset.append(legend, radios);
   group.append(fieldset);
@@ -248,27 +260,111 @@ function renderStep(stepId) {
     event.preventDefault();
     const chosen = form.elements.option.value;
     if (!chosen) {
-      showSelectionError(group, fieldset, radios);
+      showError({
+        group,
+        parent: fieldset,
+        before: radios,
+        describe: fieldset,
+        messageId: "option-error",
+        text: "Select an option",
+        targetId: "option-1",
+      });
       return;
     }
-    choose(options.find((option) => option.id === chosen), form);
+    const option = options.find((candidate) => candidate.id === chosen);
+    if (option.codeEntry) {
+      submitCode(option.codeEntry, form);
+      showCodeFieldWhenChosen();
+      return;
+    }
+    choose(option, form);
   });
 
   gameEl.replaceChildren(heading, feedbackRegion(), prompt, ...codeControl(step), ...contrastControl(step), ...hintControl(step), form);
   setFeedback(arrivalFeedback);
 }
 
-// GOV.UK pattern: error summary at the top, message above the radios
-function showSelectionError(group, fieldset, radios) {
-  document.getElementById("error-summary")?.remove();
-  group.classList.add("govuk-form-group--error");
-  if (!group.querySelector(".govuk-error-message")) {
-    const message = el("p", "govuk-error-message");
-    message.id = "option-error";
-    message.append(el("span", "govuk-visually-hidden", "Error: "), "Select an option");
-    fieldset.insertBefore(message, radios);
-    fieldset.setAttribute("aria-describedby", "option-error");
+const CODE_CONDITIONAL_ID = "code-conditional";
+
+// A plain text field (not type="number"), as the GOV.UK Design System advises
+function codeField(entry) {
+  const conditional = el("div", "govuk-radios__conditional govuk-radios__conditional--hidden");
+  conditional.id = CODE_CONDITIONAL_ID;
+  const group = el("div", "govuk-form-group");
+  const label = el("label", "govuk-label", entry.label);
+  label.htmlFor = "code-input";
+  const input = el("input", "govuk-input govuk-input--width-10");
+  input.id = "code-input";
+  input.name = "code";
+  input.type = "text";
+  input.setAttribute("inputmode", "numeric");
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  group.append(label);
+  if (entry.hint) {
+    const hint = el("div", "govuk-hint", entry.hint);
+    hint.id = "code-hint";
+    input.setAttribute("aria-describedby", hint.id);
+    group.append(hint);
   }
+  group.append(input);
+  conditional.append(group);
+  return conditional;
+}
+
+// Spaces and dashes are ignored, so 101074, 10-10-74 and 10 10 74 all count as the same code
+function submitCode(entry, form) {
+  const input = form.elements.code;
+  const group = input.closest(".govuk-form-group");
+  const typed = input.value.replace(/[\s-]/g, "");
+  const problem = !typed ? entry.emptyError : /\D/.test(typed) ? entry.nonNumberError : null;
+  if (problem) {
+    showError({
+      group,
+      parent: group,
+      before: input,
+      describe: input,
+      field: input,
+      messageId: "code-error",
+      text: problem,
+      targetId: input.id,
+    });
+    return;
+  }
+  clearErrors();
+  if (typed === entry.answer) {
+    arrivalFeedback = entry.correct.feedback;
+    goTo(entry.correct.nextStepId);
+    return;
+  }
+  form.reset();
+  setFeedback(entry.wrong.feedback);
+}
+
+function clearErrors() {
+  document.getElementById("error-summary")?.remove();
+  gameEl.querySelectorAll(".govuk-form-group--error").forEach((group) => group.classList.remove("govuk-form-group--error"));
+  gameEl.querySelectorAll(".govuk-input--error").forEach((field) => field.classList.remove("govuk-input--error"));
+  gameEl.querySelectorAll(".govuk-error-message").forEach((message) => {
+    gameEl.querySelectorAll(`[aria-describedby~="${message.id}"]`).forEach((owner) => {
+      const rest = owner.getAttribute("aria-describedby").split(" ").filter((id) => id !== message.id).join(" ");
+      if (rest) owner.setAttribute("aria-describedby", rest);
+      else owner.removeAttribute("aria-describedby");
+    });
+    message.remove();
+  });
+}
+
+// GOV.UK pattern: error summary at the top and a message by the field
+function showError({ group, parent, before, describe, field, messageId, text, targetId }) {
+  clearErrors();
+  group.classList.add("govuk-form-group--error");
+  if (field) field.classList.add("govuk-input--error");
+  const message = el("p", "govuk-error-message");
+  message.id = messageId;
+  message.append(el("span", "govuk-visually-hidden", "Error: "), text);
+  parent.insertBefore(message, before);
+  describe.setAttribute("aria-describedby", [describe.getAttribute("aria-describedby"), messageId].filter(Boolean).join(" "));
 
   const summary = el("div", "govuk-error-summary");
   summary.id = "error-summary";
@@ -278,8 +374,13 @@ function showSelectionError(group, fieldset, radios) {
   const body = el("div", "govuk-error-summary__body");
   const list = el("ul", "govuk-list govuk-error-summary__list");
   const li = el("li");
-  const link = el("a", "", "Select an option");
-  link.href = "#option-1";
+  const link = el("a", "", text);
+  link.href = `#${targetId}`;
+  // A real #link would change the page hash, which the game uses to track steps
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    document.getElementById(targetId).focus();
+  });
   li.append(link);
   list.append(li);
   body.append(list);

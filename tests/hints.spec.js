@@ -61,14 +61,14 @@ test.describe("Hints", () => {
     const advance = [
       /Inspect what triggered/,
       /Use the unattended ID badge/,
-      /Enter "10-10-74"/,
+      { code: "101074" },
       /Switch the display to high contrast/,
       /Submit accurate risk reporting/,
     ];
     for (const answer of advance) {
       await choose(page, answer);
       await page.getByText("Need a hint?").click();
-      const hint = answer.source.includes("10-10-74") ? "Does this meet WCAG 2.2 AA?" : "hint text";
+      const hint = answer.code !== undefined ? "Does this meet WCAG 2.2 AA?" : "hint text";
       await expect(page.getByText(hint, { exact: true })).toBeVisible();
       const toggle = page.getByRole("switch");
       if (await toggle.count()) await toggle.check();

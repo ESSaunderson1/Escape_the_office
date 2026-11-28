@@ -5,7 +5,7 @@ const { startGame, choose } = require("./helpers/game");
 const steps = [
   { good: /Inspect what triggered/, bad: /Pull the power/ },
   { good: /Use the unattended ID badge/, bad: /Force or jam/ },
-  { good: /Enter "10-10-74"/, bad: /Pry open the lift/ },
+  { good: { code: "101074" }, bad: /Pry open the lift/ },
   { good: /Switch the display to high contrast/, bad: /Let go of the handrail/ },
   { good: /Submit accurate risk reporting/, bad: /Force-override/ },
   { good: /Ask the person to turn their badge around/, bad: /Accept the backwards badge/ },
