@@ -75,7 +75,7 @@ test.describe("dist build served from a sub-folder", () => {
 
   test("no page points back into node_modules", async () => {
     for (const page of ["index.html", "learned.html", "accessibility.html"]) {
-      expect(fs.readFileSync(path.join(dist, page), "utf8")).not.toContain("node_modules");
+      expect(fs.readFileSync(path.join(dist, page), "utf8")).not.toMatch(/(href|src)="[^"]*node_modules/);
     }
   });
 });

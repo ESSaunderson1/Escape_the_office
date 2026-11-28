@@ -5,7 +5,7 @@ const { startGame, choose } = require("./helpers/game");
 const winningAnswers = [
   /Inspect what triggered/,
   /Use the unattended ID badge/,
-  /Enter "10-10-74"/,
+  { code: "101074" },
   /Switch the display to high contrast/,
   /Submit accurate risk reporting/,
   /Ask the person to turn their badge around/,

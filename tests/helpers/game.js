@@ -8,8 +8,14 @@ async function startGame(page) {
   await expect(page.locator("#step-title")).toHaveText("The Targeted Laptop");
 }
 
-async function choose(page, text) {
-  await page.getByRole("radio", { name: text }).check();
+// `answer` is a label (text or regex) for a radio, or { code } to type a code on Step 3
+async function choose(page, answer) {
+  if (answer && answer.code !== undefined) {
+    await page.getByRole("radio", { name: "Type a code into the lift keypad." }).check();
+    await page.getByLabel("Lift keypad code").fill(answer.code);
+  } else {
+    await page.getByRole("radio", { name: answer }).check();
+  }
   await page.getByRole("button", { name: "Continue" }).click();
 }
 
