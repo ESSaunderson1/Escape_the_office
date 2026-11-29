@@ -8,7 +8,7 @@ const steps = [
   { good: { code: "101074" }, bad: /Pry open the lift/ },
   { good: /Switch the display to high contrast/, bad: /Let go of the handrail/ },
   { good: { report: "A test admin login was left in code" }, bad: { report: "No issues found" } },
-  { good: /Ask the person to turn their badge around/, bad: /Accept the backwards badge/ },
+  { good: /Ask them to turn their badge round/, bad: /Hand over the report and the drink/ },
 ];
 
 test.describe("Whole game", () => {

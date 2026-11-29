@@ -8,7 +8,7 @@ const winningAnswers = [
   { code: "101074" },
   /Switch the display to high contrast/,
   { report: "A test admin login was left in code" },
-  /Ask the person to turn their badge around/,
+  /Ask them to turn their badge round/,
 ];
 
 test.describe("Winner congratulations and certificate", () => {

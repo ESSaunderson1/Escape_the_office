@@ -257,13 +257,16 @@
     "step_6": {
       "id": "step_6",
       "stepNumber": 6,
-      "hint": ["hint text"],
-      "title": "The Backwards Badge & The CDTO",
-      "laptopPrompt": "By the vending machine, a figure steps forward wearing a badge flipped backwards so you can't see the front. You hold the CDTO's favourite drink and your issue report – and discover this is the Chief Digital & Technology Officer (CDTO), who holds the master key to free the security team and reset all systems.",
+      "hint": ["Anyone can say who they are. Is the name on the badge clear, and does the picture match the person in front of you?"],
+      "title": "Who are you handing this to?",
+      "laptopPrompt": [
+        "By the vending machine, a figure steps forward. Their badge is flipped backwards, so you can't see the front.",
+        "They ask for your issue report and the drink. They say they hold the master key."
+      ],
       "options": [
         {
           "id": "s6_opt_1",
-          "label": "Ask the person to turn their badge around so you can verify it, then hand over the CDTO's favourite drink and share your issue report so the CDTO can use the master key.",
+          "label": "Ask them to turn their badge round.",
           "outcome": "advance",
           "nextStepId": "step_win",
           "feedback": "Asking to see the badge the right way round was the right check: you verify who you are dealing with before sharing anything sensitive. Once verified, the CDTO takes the favourite drink and your issue findings, uses the master key to release the security team, and resets all building and IT systems.",
@@ -271,17 +274,17 @@
         },
         {
           "id": "s6_opt_2",
-          "label": "Reassure the CDTO that everything checked out and there were no issues to report.",
+          "label": "Tell them everything checked out and there were no issues.",
           "outcome": "retry",
           "nextStepId": null,
-                    "feedback": "The CDTO isn't convinced: you found plenty to report on the way here. Be open about your findings and try again."
+                    "feedback": "They don't believe you. You found several issues on the way here, and they want to hear them."
         },
         {
           "id": "s6_opt_3",
-          "label": "Accept the backwards badge without asking to see it and hand over sensitive access details blindly.",
+          "label": "Hand over the report and the drink without checking.",
           "outcome": "terminal_loss",
           "nextStepId": "step_game_over",
-          "feedback": "Accepting an unverified backwards badge and handing over sensitive details fails the security check."
+          "feedback": "You hand everything to a stranger without checking who they are. Your report, and the master key claim, are now in the wrong hands, and your run ends."
         }
       ]
     }
@@ -360,7 +363,13 @@
         "Never soften or falsify a report. A report that hides problems is worse than no report.",
         "This approach to reporting is drawn from the Orange Book, the government's guidance on risk management. It is good practice, not a rule."
       ], "link": { "text": "The Orange Book (opens in new tab)", "href": "https://www.gov.uk/government/publications/orange-book" } },
-      { "stepId": "step_6", "heading": "Step 6: The Backwards Badge & The CDTO", "text": "Placeholder: what we learned from this step." }
+      { "stepId": "step_6", "heading": "Step 6: Who are you handing this to?", "text": [
+        "Anyone can say who they are. A badge, a name or a confident voice is not proof.",
+        "Check before you share anything. Is the name clear, and does the picture match the person in front of you?",
+        "Handing information to the wrong person is how many breaches start. Checking takes seconds, and recovering takes months.",
+        "If you don't feel confident challenging someone, don't try to handle it alone. Refer it to security. That is part of their job.",
+        "If something doesn't look right, don't hand it over. Ask, and report it."
+      ] }
     ]
   }
 }
