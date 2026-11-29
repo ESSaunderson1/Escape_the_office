@@ -19,7 +19,7 @@ All text lives in `data/game.json`: the Start page, each step with its options a
 
 Every page is tested with axe-core against WCAG 2.2 AA. A summary is built into `accessibility.html` from the last test run.
 
-This is automated testing only. The game has not had screen reader, keyboard-only or user testing, so there is no accessibility statement and no claim of full compliance. There is no route yet for reporting accessibility problems.
+This is automated testing only. The game has not had screen reader, keyboard-only or user testing, so there is no accessibility statement and no claim of full compliance. To report a problem or give feedback, use the email address in the footer of every page (replies may be slow).
 
 ## Run it locally
 
@@ -34,7 +34,8 @@ Then open http://localhost:8080. All the game content lives in `data/game.json`.
 
 ## Test and build
 
-- `npm test` runs the Playwright and axe-core tests (Chromium only for now, Firefox and WebKit are still to do) and records the results.
+- `npx playwright install chromium firefox webkit` downloads the test browsers (once).
+- `npm test` runs the Playwright and axe-core tests (Chromium, Firefox and WebKit) and records the results. Three tests are skipped in some browsers, with the reason in the test.
 - `npm run page` builds `accessibility.html` from the last test run.
 - `npm run build` creates `dist/`, the folder that gets deployed.
 
