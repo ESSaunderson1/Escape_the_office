@@ -11,6 +11,14 @@
   },
   "startStepId": "step_1",
   "start": {
+    "instructionsHeading": "How this works",
+    "instructions": [
+      "This is a training exercise. Nothing here is real, but everything in it could happen.",
+      "At each step, read the story and choose the option you think is best.",
+      "Open the hint if you are stuck.",
+      "Some choices let you try again. Some end the run. Either way, you will learn something."
+    ],
+    "storyHeading": "The scenario",
     "paragraphs": [
       "You are checking your emails and see one that looks like it might be a phish or scam. You start to move your mouse towards the button to report the message, but just as you are ready to click, a mysterious figure brushes against your chair and knocks you towards a link in the email.",
       "You accidentally clicked the link.",
