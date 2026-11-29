@@ -85,4 +85,38 @@ test.describe("Step 4 low-contrast challenge", () => {
     await page.getByRole("link", { name: "Back" }).click();
     await expect(page.getByRole("switch")).toHaveCount(0);
   });
+
+  test("choosing the high contrast option without switching it on shows an error and stays on the step", async ({ page }) => {
+    await page.getByRole("radio", { name: "Switch the display to high contrast." }).check();
+    await page.getByRole("button", { name: "Continue" }).click();
+
+    const summary = page.locator("#error-summary");
+    await expect(summary).toContainText("You have not switched the display to high contrast yet");
+    await expect(page.locator("#contrast-error")).toContainText("You have not switched the display to high contrast yet");
+    await expect(page.getByRole("switch")).toHaveAttribute("aria-describedby", /contrast-error/);
+    await expect(page).toHaveURL(/#step_4$/);
+
+    await summary.getByRole("link").click();
+    await expect(page.getByRole("switch")).toBeFocused();
+  });
+
+  test("the error clears and the step continues once the switch is on", async ({ page }) => {
+    await page.getByRole("radio", { name: "Switch the display to high contrast." }).check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("switch").check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page).toHaveURL(/#step_5$/);
+  });
+
+  test("the other options do not need the switch", async ({ page }) => {
+    await page.getByRole("radio", { name: /Lean in/ }).check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page).toHaveURL(/#oops$/);
+  });
+
+  test("the error state has no WCAG 2.2 AA violations apart from the faint message", async ({ page }) => {
+    await page.getByRole("radio", { name: "Switch the display to high contrast." }).check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expectNoViolations(page, { excludeIds: EXCLUDE });
+  });
 });

@@ -450,6 +450,21 @@ function renderStep(stepId) {
       return;
     }
     const option = options.find((candidate) => candidate.id === chosen);
+    const challenge = step.lowContrastChallenge;
+    const switchInput = document.getElementById("high-contrast");
+    if (option.requiresHighContrast && challenge && !switchInput.checked) {
+      const wrapper = switchInput.closest(".contrast-switch");
+      showError({
+        group: wrapper,
+        parent: wrapper.parentNode,
+        before: wrapper,
+        describe: switchInput,
+        messageId: "contrast-error",
+        text: challenge.switchError,
+        targetId: switchInput.id,
+      });
+      return;
+    }
     if (option.codeEntry) {
       submitCode(option.codeEntry, form);
       showCodeFieldWhenChosen();
@@ -519,7 +534,7 @@ function codeField(entry) {
   return conditional;
 }
 
-// Spaces and dashes are ignored, so 101074, 10-10-74 and 10 10 74 all count as the same code
+// Only digits are accepted, so 10-10-74 and 10 10 74 are rejected as not numbers only
 function submitCode(entry, form) {
   const input = form.elements.code;
   const group = input.closest(".govuk-form-group");
