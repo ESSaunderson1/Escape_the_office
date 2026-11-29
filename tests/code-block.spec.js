@@ -5,7 +5,7 @@ const { startGame, choose } = require("./helpers/game");
 async function reachStep3(page) {
   await startGame(page);
   await choose(page, /Message the security team/);
-  await choose(page, /Use the unattended ID badge/);
+  await choose(page, /Use the badge found on the desk/);
   await expect(page).toHaveURL(/#step_3$/);
 }
 
@@ -15,7 +15,7 @@ test.describe("Step 3 code block", () => {
     await expect(page.locator("pre")).toHaveCount(0);
     await choose(page, /Message the security team/);
     await expect(page.locator("pre")).toHaveCount(0);
-    await choose(page, /Use the unattended ID badge/);
+    await choose(page, /Use the badge found on the desk/);
 
     await expect(page.getByText("Code from the public repository")).toBeVisible();
     const block = page.getByRole("region", { name: "Code from the public repository" });

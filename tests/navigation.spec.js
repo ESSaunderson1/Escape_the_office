@@ -5,7 +5,7 @@ const { startGame, choose } = require("./helpers/game");
 async function reachStep3(page) {
   await startGame(page);
   await choose(page, /Message the security team/);
-  await choose(page, /Use the unattended ID badge/);
+  await choose(page, /Use the badge found on the desk/);
   await expect(page).toHaveURL(/#step_3$/);
 }
 
@@ -55,7 +55,7 @@ test.describe("Back and Forward", () => {
   test("making a new choice after going back clears Forward", async ({ page }) => {
     await reachStep3(page);
     await page.getByRole("link", { name: "Back" }).click();
-    await choose(page, /Use the unattended ID badge/);
+    await choose(page, /Use the badge found on the desk/);
     await expect(page).toHaveURL(/#step_3$/);
     await page.getByRole("link", { name: "Back" }).click();
     await page.getByRole("link", { name: "Back" }).click();

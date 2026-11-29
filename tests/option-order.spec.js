@@ -53,7 +53,7 @@ test.describe("Answer order", () => {
   test("Step 3 keeps its order: pry the door, then the keypad", async ({ page }) => {
     await startGame(page);
     await choose(page, /Message the security team/);
-    await choose(page, /Use the unattended ID badge/);
+    await choose(page, /Use the badge found on the desk/);
     expect(await labels(page)).toEqual(["Pry open the lift control panel or pull emergency power breakers.", "Type a code into the lift keypad."]);
   });
 });

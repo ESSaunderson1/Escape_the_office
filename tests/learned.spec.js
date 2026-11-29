@@ -4,7 +4,7 @@ const { startGame, choose } = require("./helpers/game");
 
 const winningAnswers = [
   /Message the security team/,
-  /Use the unattended ID badge/,
+  /Use the badge found on the desk/,
   { code: "101074" },
   /Switch the display to high contrast/,
   { report: "A lift override code was hardcoded" },

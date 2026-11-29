@@ -45,10 +45,6 @@
             "Your report has been received.",
             "Reporting while your laptop could still reach Teams gave security the evidence and a head start. Disconnecting afterwards stopped anything spreading without destroying that evidence."
           ],
-          "laptopMessage": [
-            "Well done. Reporting first was the right call.",
-            "There is a way out of the building. Start with the access-control door."
-          ],
           "didRight": "You reported the link to security on Teams, then disconnected without switching off."
         },
         {
@@ -70,31 +66,41 @@
     "step_2": {
       "id": "step_2",
       "stepNumber": 2,
-      "hint": ["hint text"],
-      "title": "The Access-Control Door & Unattended Badge",
-      "laptopPrompt": "Carrying your laptop, you reach the access-control door between your area and the lifts. Your screen flags a classic physical security slip-up: an ID badge has been left unattended on a nearby desk.",
+      "hint": ["The building is in lockdown, so the door only opens for a valid badge. If you borrow one, make sure someone is told."],
+      "title": "Whose badge is that on the desk?",
+      "laptopPrompt": [
+        "You reach the access-control door between your area and the lifts. It is locked, and nobody around can seem to open it.",
+        "You notice someone has left their ID badge unattended on the desk next to you."
+      ],
+      "laptopScreen": [
+        "The door only opens for the right badge."
+      ],
       "options": [
         {
           "id": "s2_opt_1",
-          "label": "Use the unattended ID badge left on the desk to open the access-control door, noting the risk of leaving credentials unguarded.",
+          "label": "Use the badge found on the desk to open the door.",
           "outcome": "advance",
           "nextStepId": "step_3",
-          "feedback": "Using the unattended badge was the right move here, and it shows why badges left on desks are a risk: anyone can pick one up and walk through a secure door. The door clicks open and you reach the lift lobby.",
+          "feedback": [
+            "The door clicks open and you reach the lift lobby.",
+            "The badge is old and badly scratched. The photo is hard to make out and the name reads Mi_ie Pa_ranch. Nobody on this floor has that name, so you keep hold of it to hand in to security later.",
+            "A badge left on a desk opens the door for whoever picks it up."
+          ],
           "didRight": "You spotted an unattended badge and used it to get through the access-control door."
         },
         {
           "id": "s2_opt_2",
-          "label": "Search your own pockets and bag first to see if your own badge works.",
+          "label": "Try your own badge on the door first.",
           "outcome": "retry",
           "nextStepId": null,
-          "feedback": "Your own badge doesn't clear this door right now. Think again about what else you spotted on the desk."
+          "feedback": "Your own badge does not work while the building is in lockdown."
         },
         {
           "id": "s2_opt_3",
-          "label": "Force or jam the access-control lock to pry the door open.",
+          "label": "Force the lock, or jam the door open with something from the desk.",
           "outcome": "terminal_loss",
           "nextStepId": "step_game_over",
-          "feedback": "Forcing the lock trips a physical security lockdown and ends your run."
+          "feedback": "Forcing the locks breaks it, and ends your run."
         }
       ]
     },
@@ -320,8 +326,8 @@
     "intro": "Placeholder: a short introduction to what the escape room was teaching.",
     "backLabel": "Back to the end of the game",
     "sections": [
-      { "stepId": "step_1", "heading": "Step 1: Why is mine the only laptop still working?",       "text": ["If you click a suspicious link, report this straight away.", "Do not enter your details into a screen you did not expect, and do not switch the laptop off, because security may need the evidence on it.", "Disconnect from the network only after you have reported."] },
-      { "stepId": "step_2", "heading": "Step 2: The Access-Control Door & Unattended Badge", "text": "Placeholder: what we learned from this step." },
+      { "stepId": "step_1", "heading": "Step 1: Why is mine the only laptop still working?", "text": ["If you click a suspicious link, report this straight away.", "Do not enter your details into a screen you did not expect, and do not switch the laptop off, because security may need the evidence on it.", "Disconnect from the network only after you have reported."] },
+      { "stepId": "step_2", "heading": "Step 2: Whose badge is that on the desk?", "text": ["If you find a badge that is not yours, do not use it. Take it to security.", "A badge left on a desk opens the door for whoever picks it up, so never leave yours unattended.", "Old badges should be switched off as soon as a new one is issued. An old badge that still works is a way in."] },
       { "stepId": "step_3", "heading": "Step 3: Lift Keypad & Exposed C# Code", "text": "Placeholder: what we learned from this step." },
       { "stepId": "step_4", "heading": "Step 4: Pitch-Black Lower Ground Floor & Screen Contrast", "text": "Placeholder: what we learned from this step." },
       { "stepId": "step_5", "heading": "Step 5: Issue Reporting & The CDTO's Favourite Drink", "text": "A good issue report gives each issue a rating (Red, Amber or Green), says what was found and why it matters, and gives enough detail for someone to act on. The ratings in this game are our own teaching choice. Phishing link is Amber: it was clicked, but nothing was lost. Physical access is Red: a secure door was opened with an unattended badge. Exposed code is Red: a secret was published in a public place. Accessibility is Amber: the problem is real, but easy to fix. The approach to reporting here is drawn from the Orange Book, the government's guidance on risk management, which is good practice and not a rule.", "link": { "text": "The Orange Book (opens in new tab)", "href": "https://www.gov.uk/government/publications/orange-book" } },

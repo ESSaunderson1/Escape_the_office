@@ -7,7 +7,7 @@ const EXCLUDE = ["step-4-low-contrast-message"];
 async function reachStep4(page) {
   await startGame(page);
   await choose(page, /Message the security team/);
-  await choose(page, /Use the unattended ID badge/);
+  await choose(page, /Use the badge found on the desk/);
   await choose(page, { code: "101074" });
   await expect(page).toHaveURL(/#step_4$/);
 }
