@@ -15,7 +15,12 @@ test.describe("Start page", () => {
     await expect(page).toHaveTitle(title);
   });
 
-  test("shows the introduction, the challenge question and a Start button", async ({ page }) => {
+  test("shows the instructions before the story, then the challenge question and a Start button", async ({ page }) => {
+    await expect(page.getByRole("heading", { level: 2, name: "How this works" })).toBeVisible();
+    await expect(page.getByText("choose the option you think is best")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "The scenario" })).toBeVisible();
+    const order = await page.locator("#game").innerText();
+    expect(order.indexOf("How this works")).toBeLessThan(order.indexOf("The scenario"));
     await expect(page.getByText("The office lights go out.")).toBeVisible();
     await expect(page.getByText("Are you up for the challenge?")).toBeVisible();
     await expect(page.getByRole("button", { name: "Start" })).toHaveClass(/govuk-button--start/);

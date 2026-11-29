@@ -274,6 +274,9 @@ function renderStart() {
 
   gameEl.replaceChildren(
     heading,
+    el("h2", "govuk-heading-m", game.start.instructionsHeading),
+    ...game.start.instructions.map((text) => el("p", "govuk-body", text)),
+    el("h2", "govuk-heading-m", game.start.storyHeading),
     ...game.start.paragraphs.map((text) => el("p", "govuk-body", text)),
     el("p", "govuk-body govuk-!-font-weight-bold", game.start.question),
     button
