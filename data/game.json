@@ -307,7 +307,7 @@
       "title": "You escaped the office",
             "laptopPrompt": [
               "The CDTO takes the report and the drink, then uses the master key. The security team is released and the building systems come back on.",
-              "You still have the old badge from the desk. Hand it in to security, so it can be switched off."
+              "You still have the old badge from the desk. Hand it in to security, so it can be switched off. In real life, you would hand it in as soon as you found it, you wouldn't use it."
             ],
       "allowBack": true,
       "allowForward": false,
@@ -360,7 +360,7 @@
     "backLabel": "Back to the end of the game",
     "sections": [
       { "stepId": "step_1", "heading": "Step 1: Why is mine the only laptop still working?", "text": ["If you click a suspicious link, report this straight away.", "Do not enter your details into a screen you did not expect, and do not switch the laptop off, because security may need the evidence on it.", "Disconnect from the network only after you have reported."] },
-      { "stepId": "step_2", "heading": "Step 2: Whose badge is that on the desk?", "text": ["If you find a badge that is not yours, do not use it. Take it to security.", "A badge left on a desk opens the door for whoever picks it up, so never leave yours unattended.", "Old badges should be switched off as soon as a new one is issued. An old badge that still works is a way in."] },
+      { "stepId": "step_2", "heading": "Step 2: Whose badge is that on the desk?", "text": ["In this game you used the badge once, because the exercise needed it. Outside the game, never do this. Using a badge that is not yours is not allowed, whatever your reason.", "If you find a badge that is not yours, do not use it. Take it to security straight away.", "A badge left on a desk opens the door for whoever picks it up, so never leave yours unattended.", "Old badges should be switched off as soon as a new one is issued. An old badge that still works is a way in."] },
       { "stepId": "step_3", "heading": "Step 3: Why won't the lifts work?", "text": ["Never put passwords, keys or codes in code. Once a secret is in a public repository, assume everyone has seen it.", "Deleting it later does not help. It stays in the history, and bots scan public code for secrets within minutes.", "Store secrets in a secrets manager, never in the code. If one leaks, change it straight away, then tell security."] },
       { "stepId": "step_4", "heading": "Step 4: Why can't you read the screen?", "text": ["Hard-to-read text locks people out. Low contrast is one of the most common accessibility failures, and one of the easiest to fix.", "Text needs enough contrast against its background. Under WCAG 2.2 AA, normal text needs a ratio of at least 4.5:1.", "Dark rooms, bright sunlight, tired eyes and low vision all make it worse. Check contrast as you design, and test with real people, not only a checker."] },
       { "stepId": "step_5", "heading": "Step 5: Which report would you submit?", "text": [
