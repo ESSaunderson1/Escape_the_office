@@ -25,7 +25,7 @@ test.describe("Whole game", () => {
       "You escaped the office"
     );
     await expect(page.getByRole("radio")).toHaveCount(0);
-    await expect(page.getByText("You still have the old badge from the desk. Hand it in to security, so it can be switched off.", { exact: true })).toBeVisible();
+    await expect(page.getByText("You still have the old badge from the desk. Hand it in to security, so it can be switched off. In real life, you would hand it in as soon as you found it, you wouldn't use it.", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Back" })).toBeVisible();
     await expect(page.locator("#safety-note")).toBeHidden();
     await expectNoViolations(page);
