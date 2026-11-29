@@ -269,7 +269,11 @@
           "label": "Ask them to turn their badge round.",
           "outcome": "advance",
           "nextStepId": "step_win",
-          "feedback": "Asking to see the badge the right way round was the right check: you verify who you are dealing with before sharing anything sensitive. Once verified, the CDTO takes the favourite drink and your issue findings, uses the master key to release the security team, and resets all building and IT systems.",
+          "feedback": [
+                      "They turn the badge round. The name is clear, and the picture matches the person in front of you.",
+                      "It is the Chief Digital & Technology Officer. The badge is newer, but you have seen that name before.",
+                      "Checking who you are dealing with is not rude. It is part of the job."
+                    ],
           "didRight": "You asked the CDTO to turn the badge round to verify them before handing anything over."
         },
         {
@@ -300,13 +304,16 @@
     "step_win": {
       "id": "step_win",
       "type": "win",
-      "title": "Escape Room Complete: Systems Restored",
-      "laptopPrompt": "With the backwards badge checked, the favourite drink handed over, and your issue report delivered, the CDTO uses the master key to unlock the security team and restore the building and IT systems. Everyone is safe and sound.",
+      "title": "You escaped the office",
+            "laptopPrompt": [
+              "The CDTO takes the report and the drink, then uses the master key. The security team is released and the building systems come back on.",
+              "You still have the old badge from the desk. Hand it in to security, so it can be switched off."
+            ],
       "allowBack": true,
       "allowForward": false,
       "primaryAction": "Start from the beginning",
       "congratulationsHeading": "Congratulations, you saved the building",
-      "congratulations": "You spotted the phishing link, protected the door, kept a secret out of public code, made the screen readable, reported the issues honestly and checked who you were handing things to. Well done.",
+      "congratulations": "You reported a phishing link, spotted an unattended badge, found a secret in public code, made a screen readable, wrote an honest report and checked who you were talking to. Well done.",
       "certificateLinkLabel": "Get your certificate",
       "learnedLinkLabel": "What did we learn?"
     },
@@ -338,7 +345,7 @@
     "skillsHeading": "Skills shown",
     "skills": [
       "Reporting a suspicious link to security straight away",
-      "Protecting physical access and unattended badges",
+      "Noticing an unattended badge and understanding the risk it creates",
       "Keeping secrets out of public code",
       "Making screens readable with enough colour contrast",
       "Writing an accurate, rated issue report",
@@ -349,7 +356,7 @@
   },
   "learned": {
     "title": "What did we learn?",
-    "intro": "Placeholder: a short introduction to what the escape room was teaching.",
+    "intro": "Every step in this game is based on something that really happens. Read each one to see what went right, what went wrong and why it matters. Small habits like these stop real incidents.",
     "backLabel": "Back to the end of the game",
     "sections": [
       { "stepId": "step_1", "heading": "Step 1: Why is mine the only laptop still working?", "text": ["If you click a suspicious link, report this straight away.", "Do not enter your details into a screen you did not expect, and do not switch the laptop off, because security may need the evidence on it.", "Disconnect from the network only after you have reported."] },
