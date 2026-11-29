@@ -107,38 +107,45 @@
     "step_3": {
       "id": "step_3",
       "stepNumber": 3,
-      "hint": ["hint text"],
-      "title": "Lift Keypad & Exposed C# Code",
-      "laptopPrompt": "At the lifts, the call buttons are unresponsive. A pop-up opens on your laptop displaying a C# snippet leaked from a public repository of a digital service, pointing to a hardcoded fallback code tied to the current Education Secretary's birthday (10-10-74).",
+      "hint": ["The answer is in the code on your screen. Read the comments as well as the code."],
+      "title": "Why won't the lifts work?",
+      "laptopPrompt": [
+        "At the lifts, the call buttons are dead. There is a keypad beside the doors.",
+        "A window opens on your laptop, showing code from a public repository."
+      ],
       "codeBlock": {
         "caption": "Code from the public repository",
         "language": "csharp",
-        "code": "// TODO: Remove before release - leaked in public repo commit #4092\n// Fallback lift override pin uses SecEd birthday (DD-MM-YY) -> \"10-10-74\"\npublic static string GetLiftOverrideCode(DateTime secEdDob)\n{\n    return secEdDob.ToString(\"dd-MM-yy\");\n}"
+        "code": "// AppSettings.cs\n// TODO: remove the test login before release\npublic static class AppSettings\n{\n    public const string AdminUser = \"admin\";\n    public const string AdminPassword = \"10-10-74\"; // Secretary of State's date of birth\n}"
       },
       "options": [
         {
           "id": "s3_opt_1",
-          "label": "Pry open the lift control panel or pull emergency power breakers.",
+          "label": "Pry open the lift control panel, or pull the emergency power breakers.",
           "outcome": "terminal_loss",
           "nextStepId": "step_game_over",
-          "feedback": "Tampering with the lift controls triggers a fault lock and ends the attempt."
+          "feedback": "Forcing the lift controls sets off a safety lock, and ends your run."
         },
         {
           "id": "s3_opt_2",
           "label": "Type a code into the lift keypad.",
           "codeEntry": {
             "label": "Lift keypad code",
-            "hint": "Numbers only.",
+            "hint": "Enter numbers only.",
             "answer": "101074",
             "emptyError": "Enter a code",
             "nonNumberError": "Enter numbers only",
             "correct": {
               "nextStepId": "step_4",
-              "feedback": "The lift accepts the override code. A secret hardcoded into software and left in a public repository can be found by anyone, which is why secrets should never be committed. You head to the lower ground floor.",
+              "feedback": [
+                "The lift doors open and you ride down to the lower ground floor.",
+                "The code was a test login that someone forgot to remove. It sat in a public repository for anyone to find.",
+                "A secret left in public code is not a secret."
+              ],
               "didRight": "You used the leaked override code from the public repository to start the lift."
             },
             "wrong": {
-              "feedback": "The keypad rejects that number and the buttons stay dead. Check the clue on your laptop and try again."
+              "feedback": "The keypad beeps and rejects that code. The call buttons stay dead."
             }
           }
         }
@@ -265,7 +272,7 @@
   },
   "oops": {
     "title": "Oops",
-    "intro": "That wasn't the best choice, but you can still recover.",
+    "intro": "That didn't work, but you can still recover.",
     "wentWrongHeading": "What went wrong",
         "backLabel": "Go back and try again",
     "fallback": "That choice didn't work. Go back and try again."
@@ -328,7 +335,7 @@
     "sections": [
       { "stepId": "step_1", "heading": "Step 1: Why is mine the only laptop still working?", "text": ["If you click a suspicious link, report this straight away.", "Do not enter your details into a screen you did not expect, and do not switch the laptop off, because security may need the evidence on it.", "Disconnect from the network only after you have reported."] },
       { "stepId": "step_2", "heading": "Step 2: Whose badge is that on the desk?", "text": ["If you find a badge that is not yours, do not use it. Take it to security.", "A badge left on a desk opens the door for whoever picks it up, so never leave yours unattended.", "Old badges should be switched off as soon as a new one is issued. An old badge that still works is a way in."] },
-      { "stepId": "step_3", "heading": "Step 3: Lift Keypad & Exposed C# Code", "text": "Placeholder: what we learned from this step." },
+      { "stepId": "step_3", "heading": "Step 3: Why won't the lifts work?", "text": ["Never put passwords, keys or codes in code. Once a secret is in a public repository, assume everyone has seen it.", "Deleting it later does not help. It stays in the history, and bots scan public code for secrets within minutes.", "Store secrets in a secrets manager, never in the code. If one leaks, change it straight away, then tell security."] },
       { "stepId": "step_4", "heading": "Step 4: Pitch-Black Lower Ground Floor & Screen Contrast", "text": "Placeholder: what we learned from this step." },
       { "stepId": "step_5", "heading": "Step 5: Issue Reporting & The CDTO's Favourite Drink", "text": "A good issue report gives each issue a rating (Red, Amber or Green), says what was found and why it matters, and gives enough detail for someone to act on. The ratings in this game are our own teaching choice. Phishing link is Amber: it was clicked, but nothing was lost. Physical access is Red: a secure door was opened with an unattended badge. Exposed code is Red: a secret was published in a public place. Accessibility is Amber: the problem is real, but easy to fix. The approach to reporting here is drawn from the Orange Book, the government's guidance on risk management, which is good practice and not a rule.", "link": { "text": "The Orange Book (opens in new tab)", "href": "https://www.gov.uk/government/publications/orange-book" } },
       { "stepId": "step_6", "heading": "Step 6: The Backwards Badge & The CDTO", "text": "Placeholder: what we learned from this step." }

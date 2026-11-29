@@ -19,17 +19,24 @@ test.describe("Step 3 code entry", () => {
 
     await page.getByRole("radio", { name: CODE_RADIO }).check();
     await expect(page.getByLabel("Lift keypad code")).toBeVisible();
-    await expect(page.getByText("Numbers only.")).toBeVisible();
+    await expect(page.getByText("Enter numbers only.")).toBeVisible();
 
     await page.getByRole("radio", { name: /Pry open/ }).check();
     await expect(page.getByLabel("Lift keypad code")).toBeHidden();
   });
 
-  for (const code of ["101074", "10-10-74", "10 10 74"]) {
-    test(`the code "${code}" opens the lift and moves on to step 4`, async ({ page }) => {
+  test("the code 101074 opens the lift and moves on to step 4", async ({ page }) => {
+    await choose(page, { code: "101074" });
+    await expect(page).toHaveURL(/#step_4$/);
+    await expect(page.getByRole("status")).toContainText("A secret left in public code is not a secret.");
+  });
+
+  for (const code of ["10-10-74", "10 10 74"]) {
+    test(`the code "${code}" is rejected as not numbers only`, async ({ page }) => {
       await choose(page, { code });
-      await expect(page).toHaveURL(/#step_4$/);
-      await expect(page.getByRole("status")).toContainText("The lift accepts the override code");
+      await expect(page.locator("#error-summary")).toContainText("Enter numbers only");
+      await expect(page.locator("#code-error")).toContainText("Enter numbers only");
+      await expect(page).toHaveURL(/#step_3$/);
     });
   }
 
@@ -37,7 +44,7 @@ test.describe("Step 3 code entry", () => {
     test(`the wrong number "${code}" opens the Oops screen`, async ({ page }) => {
       await choose(page, { code });
       await expect(page).toHaveURL(/#oops$/);
-      await expect(page.locator("#game .govuk-inset-text")).toContainText("keypad rejects that number");
+      await expect(page.locator("#game .govuk-inset-text")).toContainText("keypad beeps and rejects that code");
     });
   }
 

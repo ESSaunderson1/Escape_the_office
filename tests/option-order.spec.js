@@ -54,6 +54,6 @@ test.describe("Answer order", () => {
     await startGame(page);
     await choose(page, /Message the security team/);
     await choose(page, /Use the badge found on the desk/);
-    expect(await labels(page)).toEqual(["Pry open the lift control panel or pull emergency power breakers.", "Type a code into the lift keypad."]);
+    expect(await labels(page)).toEqual(["Pry open the lift control panel, or pull the emergency power breakers.", "Type a code into the lift keypad."]);
   });
 });

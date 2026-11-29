@@ -19,7 +19,7 @@ test.describe("Step 3 code block", () => {
 
     await expect(page.getByText("Code from the public repository")).toBeVisible();
     const block = page.getByRole("region", { name: "Code from the public repository" });
-    await expect(block).toContainText("GetLiftOverrideCode");
+    await expect(block).toContainText("AdminPassword");
     await expect(block).toContainText("10-10-74");
     await expectNoViolations(page);
   });
