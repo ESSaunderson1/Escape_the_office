@@ -329,7 +329,7 @@
       "id": "step_game_over",
       "type": "game_over",
       "title": "Game over",
-      "laptopPrompt": "The exercise ends here, but there is plenty to learn from how far you got.",
+      "laptopPrompt": "The exercise ends here. This is how far you got, and what went wrong.",
       "didRightHeading": "What you did right",
       "noProgressText": "You noticed your laptop was behaving differently from everyone else's.",
       "wentWrongHeading": "What went wrong",
