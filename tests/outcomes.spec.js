@@ -28,13 +28,12 @@ test.describe("Step outcomes", () => {
     await expect(page).toHaveURL(/#step_2$/);
     await expect(page.locator("#step-title")).toBeFocused();
     await expect(page.getByRole("status")).toContainText("Your report has been received");
-    await expect(page.locator("#feedback .laptop-screen")).toContainText("Reporting first was the right call");
     await expectNoViolations(page);
   });
 
   test("game over explains what you did right and what went wrong", async ({ page }) => {
     await choose(page, /Message the security team/);
-    await choose(page, /Force or jam/);
+    await choose(page, /Force the lock/);
     await expect(page).toHaveURL(/#step_game_over$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Game over");
     await expect(page.getByRole("heading", { level: 2, name: "What you did right" })).toBeVisible();

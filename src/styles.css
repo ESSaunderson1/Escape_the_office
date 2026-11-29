@@ -92,11 +92,6 @@
   margin-bottom: 0;
 }
 
-.laptop-screen .laptop-screen__title {
-  font-size: 1.75rem;
-  font-weight: 700;
-}
-
 /* Step 4: this message deliberately fails WCAG 1.4.3 (about 1.7:1) until the
    high contrast switch is on. It is the only intentional failure in the game. */
 .low-contrast-message {

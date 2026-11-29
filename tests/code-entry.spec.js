@@ -8,7 +8,7 @@ test.describe("Step 3 code entry", () => {
   test.beforeEach(async ({ page }) => {
     await startGame(page);
     await choose(page, /Message the security team/);
-    await choose(page, /Use the unattended ID badge/);
+    await choose(page, /Use the badge found on the desk/);
     await expect(page).toHaveURL(/#step_3$/);
   });
 

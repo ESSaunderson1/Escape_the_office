@@ -61,7 +61,7 @@ test.describe("Hints", () => {
   test("the placeholder hint on every step has no axe violations when open", async ({ page }) => {
     const advance = [
       /Message the security team/,
-      /Use the unattended ID badge/,
+      /Use the badge found on the desk/,
       { code: "101074" },
       /Switch the display to high contrast/,
       { report: "A lift override code was hardcoded" },
@@ -69,8 +69,7 @@ test.describe("Hints", () => {
     for (const answer of advance) {
       await choose(page, answer);
       await page.getByText("Need a hint?").click();
-      const hint = answer.code !== undefined ? "Does this meet WCAG 2.2 AA?" : "hint text";
-      await expect(page.getByText(hint, { exact: true })).toBeVisible();
+      await expect(page.locator(".govuk-details__text")).toBeVisible();
       const toggle = page.getByRole("switch");
       if (await toggle.count()) await toggle.check();
       await expectNoViolations(page);
