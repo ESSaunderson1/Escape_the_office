@@ -523,7 +523,7 @@ function codeField(entry) {
 function submitCode(entry, form) {
   const input = form.elements.code;
   const group = input.closest(".govuk-form-group");
-  const typed = input.value.replace(/[\s-]/g, "");
+  const typed = input.value.trim();
   const problem = !typed ? entry.emptyError : /\D/.test(typed) ? entry.nonNumberError : null;
   if (problem) {
     showError({
