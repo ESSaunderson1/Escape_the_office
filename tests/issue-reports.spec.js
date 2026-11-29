@@ -26,7 +26,7 @@ test.describe("Step 5 issue reports", () => {
   });
 
   test("the page and prompt say issue report, not risk report", async ({ page }) => {
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Issue Reporting");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Which report would you submit?");
     await expect(page.locator("#game")).not.toContainText(/risk report/i);
   });
 
@@ -47,7 +47,7 @@ test.describe("Step 5 issue reports", () => {
   });
 
   test("the accurate report rates its four findings Amber, Red, Red, Amber, with the word shown", async ({ page }) => {
-    const accurate = page.locator(".issue-report", { hasText: "A lift override code was hardcoded" });
+    const accurate = page.locator(".issue-report", {     hasText: "A test admin login was left in code" });
     const rows = accurate.locator(".govuk-summary-list__row");
     await expect(rows).toHaveCount(4);
     await expect(rows.locator(".govuk-tag")).toHaveText(["Rating: Amber", "Rating: Red", "Rating: Red", "Rating: Amber"]);
@@ -83,7 +83,7 @@ test.describe("Step 5 issue reports", () => {
   });
 
   test("the accurate report moves on to step 6", async ({ page }) => {
-    await choose(page, { report: "A lift override code was hardcoded" });
+    await choose(page, { report: "A test admin login was left in code" });
     await expect(page).toHaveURL(/#step_6$/);
     await expect(page.getByRole("status")).toContainText("favourite drink");
   });
@@ -103,5 +103,5 @@ test("the learned page links to the Orange Book and opens it in a new tab", asyn
   await expect(link).toHaveAttribute("href", "https://www.gov.uk/government/publications/orange-book");
   await expect(link).toHaveAttribute("target", "_blank");
   await expect(link).toHaveAttribute("rel", /noopener/);
-  await expect(page.getByRole("heading", { level: 2 }).nth(4)).toContainText("Issue Reporting");
+  await expect(page.getByRole("heading", { level: 2 }).nth(4)).toContainText("Which report would you submit?");
 });

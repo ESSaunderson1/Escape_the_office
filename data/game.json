@@ -199,9 +199,12 @@
     "step_5": {
       "id": "step_5",
       "stepNumber": 5,
-      "hint": ["hint text"],
-      "title": "Issue Reporting & The CDTO's Favourite Drink",
-      "laptopPrompt": "At the vending machine, your laptop asks you to submit an issue report before it dispenses the CDTO's favourite drink. Three example reports are on screen. Read all three, then choose the one to submit.",
+      "hint": ["Pick the report someone could act on without asking you questions."],
+      "title": "Which report would you submit?",
+      "laptopPrompt": [
+        "At the vending machine, a screen asks for an issue report before it will dispense the CDTO's favourite drink.",
+        "Three example reports are on screen. Read all three first."
+      ],
       "reportCardTitle": "Report",
       "reportSubmitLabel": "Submit Report",
       "options": [
@@ -209,15 +212,19 @@
           "id": "s5_opt_1",
           "report": {
             "rows": [
-              { "key": "Phishing link", "rating": "Amber", "value": "A phishing link was clicked by accident. It was reported late, after the white-hat prompt appeared." },
-              { "key": "Physical access", "rating": "Red", "value": "An unattended ID badge on a desk opened the access-control door. Badges should never be left unattended." },
-              { "key": "Exposed code", "rating": "Red", "value": "A lift override code was hardcoded in code leaked to a public repository. Secrets must be removed and rotated." },
+              { "key": "Phishing link", "rating": "Amber", "value": "A phishing link was clicked by accident. It was reported straight away, and nothing was entered or lost." },
+              { "key": "Physical access", "rating": "Red", "value": "A badge left on a desk still worked and opened the access-control door. Badges should be switched off when they are no longer needed." },
+              { "key": "Exposed code", "rating": "Red", "value": "A test admin login was left in code on a public repository. Secrets must be removed and the password changed." },
               { "key": "Accessibility", "rating": "Amber", "value": "Low-contrast text on the display fails WCAG 2.2 AA (1.4.3 Contrast) and left directions hard to read." }
             ]
           },
           "outcome": "advance",
           "nextStepId": "step_6",
-          "feedback": "An accurate issue report was the right thing to submit: it gives decision makers the real picture of the security and accessibility issues, each with a rating. It is logged and the vending machine dispenses the CDTO's favourite drink. You're ready for the final handover.",
+          "feedback": [
+            "The machine accepts your report and dispenses the CDTO's favourite drink.",
+            "Your report said what was found, how serious it was and why it mattered. Someone can act on it straight away.",
+            "A rating tells people what to fix first."
+          ],
           "didRight": "You submitted an accurate issue report covering security and accessibility."
         },
         {
@@ -243,7 +250,7 @@
           },
           "outcome": "terminal_loss",
           "nextStepId": "step_game_over",
-          "feedback": "The report rates everything Green and says there were no issues, but you know there were several. Falsifying an issue report triggers a compliance lockout."
+          "feedback": "The report rates everything Green and says there were no issues, but you know there were several. Falsifying an issue report triggers a lockout, and ends your run."
         }
       ]
     },
@@ -346,7 +353,13 @@
       { "stepId": "step_2", "heading": "Step 2: Whose badge is that on the desk?", "text": ["If you find a badge that is not yours, do not use it. Take it to security.", "A badge left on a desk opens the door for whoever picks it up, so never leave yours unattended.", "Old badges should be switched off as soon as a new one is issued. An old badge that still works is a way in."] },
       { "stepId": "step_3", "heading": "Step 3: Why won't the lifts work?", "text": ["Never put passwords, keys or codes in code. Once a secret is in a public repository, assume everyone has seen it.", "Deleting it later does not help. It stays in the history, and bots scan public code for secrets within minutes.", "Store secrets in a secrets manager, never in the code. If one leaks, change it straight away, then tell security."] },
       { "stepId": "step_4", "heading": "Step 4: Why can't you read the screen?", "text": ["Hard-to-read text locks people out. Low contrast is one of the most common accessibility failures, and one of the easiest to fix.", "Text needs enough contrast against its background. Under WCAG 2.2 AA, normal text needs a ratio of at least 4.5:1.", "Dark rooms, bright sunlight, tired eyes and low vision all make it worse. Check contrast as you design, and test with real people, not only a checker."] },
-      { "stepId": "step_5", "heading": "Step 5: Issue Reporting & The CDTO's Favourite Drink", "text": "A good issue report gives each issue a rating (Red, Amber or Green), says what was found and why it matters, and gives enough detail for someone to act on. The ratings in this game are our own teaching choice. Phishing link is Amber: it was clicked, but nothing was lost. Physical access is Red: a secure door was opened with an unattended badge. Exposed code is Red: a secret was published in a public place. Accessibility is Amber: the problem is real, but easy to fix. The approach to reporting here is drawn from the Orange Book, the government's guidance on risk management, which is good practice and not a rule.", "link": { "text": "The Orange Book (opens in new tab)", "href": "https://www.gov.uk/government/publications/orange-book" } },
+      { "stepId": "step_5", "heading": "Step 5: Which report would you submit?", "text": [
+        "A good issue report says what was found, how serious it is and why it matters. If nobody can act on it, it has failed.",
+        "Assess and rate every issue, so people know what to fix first. The Red, Amber and Green ratings selected for this game were examples.",
+        "The phishing link is Amber: it was clicked, but nothing was lost. The badge and the exposed login are Red: anyone could have used them. Low contrast is Amber: it is a real problem, but easy to fix.",
+        "Never soften or falsify a report. A report that hides problems is worse than no report.",
+        "This approach to reporting is drawn from the Orange Book, the government's guidance on risk management. It is good practice, not a rule."
+      ], "link": { "text": "The Orange Book (opens in new tab)", "href": "https://www.gov.uk/government/publications/orange-book" } },
       { "stepId": "step_6", "heading": "Step 6: The Backwards Badge & The CDTO", "text": "Placeholder: what we learned from this step." }
     ]
   }
