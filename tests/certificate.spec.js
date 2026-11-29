@@ -7,7 +7,7 @@ const winningAnswers = [
   /Use the badge found on the desk/,
   { code: "101074" },
   /Switch the display to high contrast/,
-  { report: "A lift override code was hardcoded" },
+  { report: "A test admin login was left in code" },
   /Ask the person to turn their badge around/,
 ];
 
