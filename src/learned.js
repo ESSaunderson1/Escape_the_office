@@ -25,7 +25,8 @@ async function init() {
     const heading = el("h1", "govuk-heading-xl", learned.title);
     const nodes = [heading, el("p", "govuk-body", learned.intro)];
     for (const section of learned.sections) {
-      nodes.push(el("h2", "govuk-heading-m", section.heading), el("p", "govuk-body", section.text));
+      const paragraphs = [].concat(section.text).map((text) => el("p", "govuk-body", text));
+      nodes.push(el("h2", "govuk-heading-m", section.heading), ...paragraphs);
       if (section.link) {
         const link = el("a", "govuk-link", section.link.text);
         link.href = section.link.href;

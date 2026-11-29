@@ -5,7 +5,7 @@ async function startGame(page) {
   await page.goto("/");
   await page.getByRole("button", { name: "Start" }).click();
   await expect(page).toHaveURL(/#step_1$/);
-  await expect(page.locator("#step-title")).toHaveText("The Targeted Laptop");
+  await expect(page.locator("#step-title")).toHaveText("Why is mine the only laptop still working?");
 }
 
 // `answer` is a label (text or regex) for a radio, { code } to type a code on Step 3,

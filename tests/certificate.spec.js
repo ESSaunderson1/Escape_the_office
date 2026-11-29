@@ -3,7 +3,7 @@ const { expectNoViolations } = require("./helpers/axe");
 const { startGame, choose } = require("./helpers/game");
 
 const winningAnswers = [
-  /Inspect what triggered/,
+  /Message the security team/,
   /Use the unattended ID badge/,
   { code: "101074" },
   /Switch the display to high contrast/,

@@ -7,7 +7,7 @@ const CODE_RADIO = "Type a code into the lift keypad.";
 test.describe("Step 3 code entry", () => {
   test.beforeEach(async ({ page }) => {
     await startGame(page);
-    await choose(page, /Inspect what triggered/);
+    await choose(page, /Message the security team/);
     await choose(page, /Use the unattended ID badge/);
     await expect(page).toHaveURL(/#step_3$/);
   });

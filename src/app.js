@@ -30,6 +30,7 @@ function goTo(stepId) {
 
 // Feedback from the choice that led to the current screen (the "why it was right" text)
 let arrivalFeedback = null;
+let arrivalMessage = null;
 // What went wrong, carried to the Oops and Game over screens
 let arrivalOops = null;
 let arrivalGameOver = null;
@@ -79,10 +80,26 @@ function orderedOptions(stepId, step) {
   return fresh;
 }
 
+function laptopScreenBlock(lines, titleFirst) {
+  const screen = el("div", "laptop-screen");
+  screen.append(el("span", "govuk-visually-hidden", "Your laptop screen shows:"));
+  lines.forEach((line, index) => {
+    screen.append(el("p", titleFirst && index === 0 ? "govuk-body laptop-screen__title" : "govuk-body laptop-screen__line", line));
+  });
+  return screen;
+}
+
+// Feedback can be one string or an array of short paragraphs, optionally followed by a message on the laptop screen
 function setFeedback(text) {
   const region = document.getElementById("feedback");
   region.replaceChildren();
-  if (text) region.append(el("div", "govuk-inset-text", text));
+  if (text) {
+    const inset = el("div", "govuk-inset-text");
+    if (Array.isArray(text)) text.forEach((line) => inset.append(el("p", "govuk-body", line)));
+    else inset.textContent = text;
+    region.append(inset);
+    if (arrivalMessage) region.append(laptopScreenBlock(arrivalMessage, false));
+  }
 }
 
 function renderEnding(ending) {
@@ -135,7 +152,10 @@ function choose(option, form) {
     return;
   }
   if (option.outcome === "terminal_loss") arrivalGameOver = option.feedback;
-  else arrivalFeedback = option.feedback;
+  else {
+    arrivalFeedback = option.feedback;
+    arrivalMessage = option.laptopMessage || null;
+  }
   goTo(option.nextStepId);
 }
 
@@ -353,7 +373,11 @@ function renderStep(stepId) {
   heading.tabIndex = -1;
 
   const prompt = el("p", "govuk-body", step.laptopPrompt);
-
+  const laptopScreen = [];
+  if (step.laptopScreen) {
+    const screen = laptopScreenBlock(step.laptopScreen, true);
+    laptopScreen.push(screen);
+  }
   const form = el("form");
   form.noValidate = true;
 
@@ -441,7 +465,7 @@ function renderStep(stepId) {
     choose(option, form);
   });
 
-  gameEl.replaceChildren(heading, feedbackRegion(), prompt, ...codeControl(step), ...contrastControl(step), ...hintControl(step), form);
+  gameEl.replaceChildren(heading, feedbackRegion(), prompt, ...laptopScreen, ...codeControl(step), ...contrastControl(step), ...hintControl(step), form);
   setFeedback(arrivalFeedback);
 }
 
@@ -524,6 +548,7 @@ function submitCode(entry, form) {
   clearErrors();
   if (typed === entry.answer) {
     arrivalFeedback = entry.correct.feedback;
+    arrivalMessage = null;
     goTo(entry.correct.nextStepId);
     return;
   }
@@ -586,7 +611,7 @@ function render(moveFocus = true) {
   renderStep(stepId);
   // Back/Forward and manual URL changes must not replay old feedback
   arrivalFeedback = null;
-  arrivalOops = null;
+  arrivalMessage = null;
   arrivalGameOver = null;
   const heading = document.getElementById("step-title");
   if (moveFocus && heading) heading.focus();

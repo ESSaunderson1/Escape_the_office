@@ -4,7 +4,7 @@ const { startGame, choose } = require("./helpers/game");
 
 async function reachStep3(page) {
   await startGame(page);
-  await choose(page, /Inspect what triggered/);
+  await choose(page, /Message the security team/);
   await choose(page, /Use the unattended ID badge/);
   await expect(page).toHaveURL(/#step_3$/);
 }
@@ -34,7 +34,7 @@ test.describe("Back and Forward", () => {
     await expect(page).toHaveURL(/#step_2$/);
     await page.goBack();
     await expect(page).toHaveURL(/#step_1$/);
-    await expect(page.locator("#step-title")).toHaveText("The Targeted Laptop");
+    await expect(page.locator("#step-title")).toHaveText("Why is mine the only laptop still working?");
   });
 
   test("Forward appears only as an option after going back and replays the path", async ({ page }) => {
@@ -59,25 +59,25 @@ test.describe("Back and Forward", () => {
     await expect(page).toHaveURL(/#step_3$/);
     await page.getByRole("link", { name: "Back" }).click();
     await page.getByRole("link", { name: "Back" }).click();
-    await choose(page, /Inspect what triggered/);
+    await choose(page, /Message the security team/);
     await expect(page.getByRole("radio", { name: /Go forward/ })).toHaveCount(0);
   });
 
   test("a wrong answer adds an Oops history entry that Back steps out of", async ({ page }) => {
     await startGame(page);
-    await choose(page, /Post in the team chat/);
+    await choose(page, /Close the message/);
     await expect(page).toHaveURL(/#oops$/);
     await page.goBack();
     await expect(page).toHaveURL(/#step_1$/);
-    await expect(page.locator("#step-title")).toHaveText("The Targeted Laptop");
+    await expect(page.locator("#step-title")).toHaveText("Why is mine the only laptop still working?");
     await expect(page.getByRole("radio", { name: /Go forward/ })).toHaveCount(0);
-    await choose(page, /Inspect what triggered/);
+    await choose(page, /Message the security team/);
     await expect(page).toHaveURL(/#step_2$/);
   });
 
   test("game over hides the Back link", async ({ page }) => {
     await startGame(page);
-    await choose(page, /Pull the power/);
+    await choose(page, /Type your username/);
     await expect(page).toHaveURL(/#step_game_over$/);
     await expect(page.getByRole("link", { name: "Back" })).toHaveCount(0);
     await expect(page.getByRole("radio")).toHaveCount(0);

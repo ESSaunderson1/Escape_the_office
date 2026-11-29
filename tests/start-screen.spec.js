@@ -43,6 +43,7 @@ test.describe("Step 1", () => {
 
   test("shows the step with three radio options, Back link and the safety note", async ({ page }) => {
     await expect(page.getByText("Why me? You think to yourself")).toBeVisible();
+    await expect(page.locator(".laptop-screen")).toContainText("You have been selected.");
     await expect(page.getByRole("heading", { level: 2, name: "Make a selection" })).toBeVisible();
     await expect(page.getByRole("radio")).toHaveCount(3);
     await expect(page.getByRole("link", { name: "Back" })).toBeVisible();

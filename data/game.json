@@ -26,33 +26,44 @@
     "step_1": {
       "id": "step_1",
       "stepNumber": 1,
-      "title": "The Targeted Laptop",
-      "laptopPrompt": "Why me? You think to yourself as you watch the mysterious figure head down the stairs.",
+      "title": "Why is mine the only laptop still working?",
+      "laptopPrompt": "Why me? You think to yourself as you watch the mysterious figure head down the stairs. Then your laptop screen changes.",
+      "laptopScreen": [
+        "You have been selected.",
+        "Your laptop is the only one still working. To find out why, enter your username and password."
+      ],
       "hint": [
-        "A white-hat hacker note explains they are exposing everyday cyber, security, and accessibility slip-ups, and tells you to check what changed right after you accidentally clicked the link instead of hitting report."
+        "Your laptop is your only way to tell anyone what has happened, and security may need the evidence on it. Report first, and only then disconnect. Never enter your details into a screen you did not expect."
       ],
       "options": [
         {
           "id": "s1_opt_1",
-          "label": "Inspect what triggered right after the accidental click (such as a recent browser extension, download, or local script prompt) to read the next instruction.",
+          "label": "Message the security team on Teams straight away, saying which link you clicked and what your screen says. Then disconnect the laptop from the network and leave it switched on.",
           "outcome": "advance",
           "nextStepId": "step_2",
-          "feedback": "Reading the prompt before acting was the right call: in any suspected incident you work out what changed first, and it keeps the white-hat clue intact. Your next instruction appears: head toward the lifts, starting with the access-control door.",
-          "didRight": "You read the white-hat prompt before acting, so you kept the evidence and the clue."
+          "feedback": [
+            "Your report has been received.",
+            "Reporting while your laptop could still reach Teams gave security the evidence and a head start. Disconnecting afterwards stopped anything spreading without destroying that evidence."
+          ],
+          "laptopMessage": [
+            "Well done. Reporting first was the right call.",
+            "There is a way out of the building. Start with the access-control door."
+          ],
+          "didRight": "You reported the link to security on Teams, then disconnected without switching off."
         },
         {
           "id": "s1_opt_2",
-          "label": "Post in the team chat asking who tripped the alarm.",
+          "label": "Close the message, say nothing and carry on, hoping nobody noticed you clicked the link.",
           "outcome": "retry",
           "nextStepId": null,
-          "feedback": "Posting in the team chat creates noise and spreads panic without telling you why your laptop is different. Read the prompt on your own machine first."
+          "feedback": "Staying quiet gives an attacker more time. The sooner a problem is reported, the less damage it can do."
         },
         {
           "id": "s1_opt_3",
-          "label": "Pull the power or wipe the machine immediately before reading the prompt.",
+          "label": "Type your username and password into the screen to find out why you were selected.",
           "outcome": "terminal_loss",
           "nextStepId": "step_game_over",
-          "feedback": "Wiping the machine or pulling the power before reading the prompt destroys the white-hat clue and any evidence of what happened, and locks you out of the exercise."
+          "feedback": "The screen was a fake login page. Anything you type goes straight to the attacker, who can now use your account."
         }
       ]
     },
@@ -248,9 +259,9 @@
   },
   "oops": {
     "title": "Oops",
-    "intro": "That didn't work, but you can still recover.",
+    "intro": "That wasn't the best choice, but you can still recover.",
     "wentWrongHeading": "What went wrong",
-    "backLabel": "Back",
+        "backLabel": "Go back and try again",
     "fallback": "That choice didn't work. Go back and try again."
   },
   "endings": {
@@ -273,7 +284,7 @@
       "title": "Game over",
       "laptopPrompt": "The exercise ends here, but there is plenty to learn from how far you got.",
       "didRightHeading": "What you did right",
-      "noProgressText": "You didn't get past the first step this time.",
+      "noProgressText": "You noticed your laptop was behaving differently from everyone else's.",
       "wentWrongHeading": "What went wrong",
       "fallbackWentWrong": "A choice you made ended the exercise.",
       "allowBack": false,
@@ -294,7 +305,7 @@
     "completed": "for completing the Escape the Office cyber and accessibility escape room",
     "skillsHeading": "Skills shown",
     "skills": [
-      "Spotting and reporting a phishing link",
+      "Reporting a suspicious link to security straight away",
       "Protecting physical access and unattended badges",
       "Keeping secrets out of public code",
       "Making screens readable with enough colour contrast",
@@ -309,7 +320,7 @@
     "intro": "Placeholder: a short introduction to what the escape room was teaching.",
     "backLabel": "Back to the end of the game",
     "sections": [
-      { "stepId": "step_1", "heading": "Step 1: The Targeted Laptop", "text": "Placeholder: what we learned from this step." },
+      { "stepId": "step_1", "heading": "Step 1: Why is mine the only laptop still working?",       "text": ["If you click a suspicious link, report this straight away.", "Do not enter your details into a screen you did not expect, and do not switch the laptop off, because security may need the evidence on it.", "Disconnect from the network only after you have reported."] },
       { "stepId": "step_2", "heading": "Step 2: The Access-Control Door & Unattended Badge", "text": "Placeholder: what we learned from this step." },
       { "stepId": "step_3", "heading": "Step 3: Lift Keypad & Exposed C# Code", "text": "Placeholder: what we learned from this step." },
       { "stepId": "step_4", "heading": "Step 4: Pitch-Black Lower Ground Floor & Screen Contrast", "text": "Placeholder: what we learned from this step." },
