@@ -142,7 +142,7 @@
                 "The code was a test login that someone forgot to remove. It sat in a public repository for anyone to find.",
                 "A secret left in public code is not a secret."
               ],
-              "didRight": "You used the leaked override code from the public repository to start the lift."
+              "didRight": "You found the leaked password in the public code and used it to get the lift working."
             },
             "wrong": {
               "feedback": "The keypad beeps and rejects that code. The call buttons stay dead."
@@ -154,36 +154,45 @@
     "step_4": {
       "id": "step_4",
       "stepNumber": 4,
-      "hint": ["Does this meet WCAG 2.2 AA?"],
-      "title": "Pitch-Black Lower Ground Floor & Screen Contrast",
-      "laptopPrompt": "The lift arrives on the pitch-black lower ground floor. Keeping one hand on the wall handrail to stay steady, you look at your laptop – but the screen message has poor colour contrast (failing WCAG 2.2 AA) and is barely legible in the dark.",
+      "hint": ["Can everyone read this text? Check the colour contrast against WCAG 2.2 AA."],
+      "title": "Why can't you read the screen?",
+      "laptopPrompt": [
+        "The lights are off, and you keep one hand on the handrail.",
+        "A message appears on your laptop, but it is almost impossible to read."
+      ],
       "lowContrastChallenge": {
         "wcagCriterion": "1.4.3 Contrast (Minimum) - WCAG 2.2 AA",
         "switchLabel": "Switch display to high contrast",
-        "faintMessage": "Follow the handrail past the pillar to locate the vending machine and log the issue report."
+        "switchError": "You have not switched the display to high contrast yet",
+        "faintMessage": "Submit a report on what is going on. Follow the handrail past the pillar to reach your next location."
       },
       "options": [
         {
           "id": "s4_opt_1",
-          "label": "Switch the display to high contrast so the faint text is clearly readable, then follow the prompt along the handrail to the vending machine.",
+          "label": "Switch the display to high contrast.",
+          "requiresHighContrast": true,
           "outcome": "advance",
           "nextStepId": "step_5",
-          "feedback": "Switching to high contrast makes the instructions readable. Text needs enough contrast against its background (WCAG 2.2 AA asks for at least 4.5:1) so that everyone can read it. With the directions clear and your hand on the handrail, you reach the vending machine safely.",
+          "feedback": [
+            "The message is clear now. You follow the handrail past the pillar and reach a vending machine.",
+            "The text was dark blue on a darker blue background. In the dark, nobody could read it.",
+            "Text that is hard to read is a barrier, not a style choice."
+          ],
           "didRight": "You switched the display to high contrast so the text was readable."
         },
         {
           "id": "s4_opt_2",
-          "label": "Squint at the low-contrast text and guess the directions without fixing contrast.",
+          "label": "Lean in and try to read the message as it is.",
           "outcome": "retry",
           "nextStepId": null,
-          "feedback": "Straining to read low-contrast text leads to a misread turn and no vending machine in sight. Fix the contrast problem first."
+          "feedback": "You misread the faint text and cannot work out where to go."
         },
         {
           "id": "s4_opt_3",
-          "label": "Let go of the handrail and walk blindly across the dark floor staring only at the screen.",
+          "label": "Let go of the handrail and walk across the floor, looking only at the screen.",
           "outcome": "terminal_loss",
           "nextStepId": "step_game_over",
-          "feedback": "Letting go of the handrail in the pitch-black room means you lose your physical reference, and a safety sensor trips."
+          "feedback": "Without the handrail you lose your bearings in the dark, and your run ends."
         }
       ]
     },
@@ -336,7 +345,7 @@
       { "stepId": "step_1", "heading": "Step 1: Why is mine the only laptop still working?", "text": ["If you click a suspicious link, report this straight away.", "Do not enter your details into a screen you did not expect, and do not switch the laptop off, because security may need the evidence on it.", "Disconnect from the network only after you have reported."] },
       { "stepId": "step_2", "heading": "Step 2: Whose badge is that on the desk?", "text": ["If you find a badge that is not yours, do not use it. Take it to security.", "A badge left on a desk opens the door for whoever picks it up, so never leave yours unattended.", "Old badges should be switched off as soon as a new one is issued. An old badge that still works is a way in."] },
       { "stepId": "step_3", "heading": "Step 3: Why won't the lifts work?", "text": ["Never put passwords, keys or codes in code. Once a secret is in a public repository, assume everyone has seen it.", "Deleting it later does not help. It stays in the history, and bots scan public code for secrets within minutes.", "Store secrets in a secrets manager, never in the code. If one leaks, change it straight away, then tell security."] },
-      { "stepId": "step_4", "heading": "Step 4: Pitch-Black Lower Ground Floor & Screen Contrast", "text": "Placeholder: what we learned from this step." },
+      { "stepId": "step_4", "heading": "Step 4: Why can't you read the screen?", "text": ["Hard-to-read text locks people out. Low contrast is one of the most common accessibility failures, and one of the easiest to fix.", "Text needs enough contrast against its background. Under WCAG 2.2 AA, normal text needs a ratio of at least 4.5:1.", "Dark rooms, bright sunlight, tired eyes and low vision all make it worse. Check contrast as you design, and test with real people, not only a checker."] },
       { "stepId": "step_5", "heading": "Step 5: Issue Reporting & The CDTO's Favourite Drink", "text": "A good issue report gives each issue a rating (Red, Amber or Green), says what was found and why it matters, and gives enough detail for someone to act on. The ratings in this game are our own teaching choice. Phishing link is Amber: it was clicked, but nothing was lost. Physical access is Red: a secure door was opened with an unattended badge. Exposed code is Red: a secret was published in a public place. Accessibility is Amber: the problem is real, but easy to fix. The approach to reporting here is drawn from the Orange Book, the government's guidance on risk management, which is good practice and not a rule.", "link": { "text": "The Orange Book (opens in new tab)", "href": "https://www.gov.uk/government/publications/orange-book" } },
       { "stepId": "step_6", "heading": "Step 6: The Backwards Badge & The CDTO", "text": "Placeholder: what we learned from this step." }
     ]

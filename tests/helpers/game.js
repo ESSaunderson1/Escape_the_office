@@ -18,6 +18,9 @@ async function choose(page, answer) {
     const id = await page.locator(".issue-report", { hasText: answer.report }).getAttribute("id");
     await page.locator(`input[aria-describedby="${id}"]`).check();
   } else {
+    // Step 4 only accepts the high contrast answer once the switch is on
+    const switchControl = page.getByRole("switch");
+    if (/Switch the display to high contrast/.test(String(answer)) && (await switchControl.count())) await switchControl.check();
     await page.getByRole("radio", { name: answer }).check();
   }
   await page.getByRole("button", { name: "Continue" }).click();
