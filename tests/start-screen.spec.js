@@ -36,6 +36,12 @@ test.describe("Start page", () => {
     await expect(page.locator("#step-title")).toBeFocused();
   });
 
+  test("the footer gives an email address for feedback and accessibility problems", async ({ page }) => {
+    const footer = page.getByRole("contentinfo");
+    await expect(footer).toContainText("Feedback, or a problem with accessibility?");
+    await expect(footer.getByRole("link", { name: "escapetheoffice@duck.com" })).toHaveAttribute("href", "mailto:escapetheoffice@duck.com");
+  });
+
   test("has no WCAG 2.2 AA violations", async ({ page }) => {
     await expectNoViolations(page);
   });
