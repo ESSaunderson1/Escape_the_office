@@ -4,7 +4,7 @@ const { startGame, choose } = require("./helpers/game");
 
 async function reachStep3(page) {
   await startGame(page);
-  await choose(page, /Inspect what triggered/);
+  await choose(page, /Message the security team/);
   await choose(page, /Use the unattended ID badge/);
   await expect(page).toHaveURL(/#step_3$/);
 }
@@ -13,7 +13,7 @@ test.describe("Step 3 code block", () => {
   test("shows the leaked code with a caption, and only on step 3", async ({ page }) => {
     await startGame(page);
     await expect(page.locator("pre")).toHaveCount(0);
-    await choose(page, /Inspect what triggered/);
+    await choose(page, /Message the security team/);
     await expect(page.locator("pre")).toHaveCount(0);
     await choose(page, /Use the unattended ID badge/);
 

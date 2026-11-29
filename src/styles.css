@@ -74,6 +74,29 @@
   margin-bottom: 10px;
 }
 
+/* The player's laptop screen: dark panel, white text (high contrast) */
+.laptop-screen {
+  margin-bottom: 30px;
+  padding: 20px;
+  border: 5px solid #003078;
+  background: #1d70b8;
+  color: #ffffff;
+}
+
+.laptop-screen p {
+  margin: 0 0 15px;
+  color: #ffffff;
+}
+
+.laptop-screen p:last-child {
+  margin-bottom: 0;
+}
+
+.laptop-screen .laptop-screen__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
 /* Step 4: this message deliberately fails WCAG 1.4.3 (about 1.7:1) until the
    high contrast switch is on. It is the only intentional failure in the game. */
 .low-contrast-message {

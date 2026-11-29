@@ -4,7 +4,7 @@ const { startGame, choose } = require("./helpers/game");
 
 async function reachStep5(page) {
   await startGame(page);
-  await choose(page, /Inspect what triggered/);
+  await choose(page, /Message the security team/);
   await choose(page, /Use the unattended ID badge/);
   await choose(page, { code: "101074" });
   await page.getByRole("switch").check();

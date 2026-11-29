@@ -3,7 +3,7 @@ const { expectNoViolations } = require("./helpers/axe");
 const { startGame, choose } = require("./helpers/game");
 
 const steps = [
-  { good: /Inspect what triggered/, bad: /Pull the power/ },
+  { good: /Message the security team/, bad: /Type your username/ },
   { good: /Use the unattended ID badge/, bad: /Force or jam/ },
   { good: { code: "101074" }, bad: /Pry open the lift/ },
   { good: /Switch the display to high contrast/, bad: /Let go of the handrail/ },

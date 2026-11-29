@@ -11,8 +11,8 @@ test.describe("Hints", () => {
     const hint = page.locator("details#hint");
     await expect(hint).toBeVisible();
     await expect(hint).not.toHaveAttribute("open", "");
-    await expect(page.getByText("A white-hat hacker note")).toBeHidden();
-    await choose(page, /Inspect what triggered/);
+    await expect(page.getByText("Your laptop is your only way")).toBeHidden();
+    await choose(page, /Message the security team/);
     await expect(page.locator("#step-title")).toBeFocused();
     await expect(page.locator("details#hint")).not.toHaveAttribute("open", "");
   });
@@ -24,7 +24,7 @@ test.describe("Hints", () => {
     await expect(summary).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("details#hint")).toHaveAttribute("open", "");
-    await expect(page.getByText("A white-hat hacker note")).toBeVisible();
+    await expect(page.getByText("Your laptop is your only way")).toBeVisible();
     await expectNoViolations(page);
     await page.keyboard.press("Space");
     await expect(page.locator("details#hint")).not.toHaveAttribute("open", "");
@@ -32,16 +32,16 @@ test.describe("Hints", () => {
 
   test("an open hint resets after a wrong answer and on the next step", async ({ page }) => {
     await page.getByText("Need a hint?").click();
-    await choose(page, /Post in the team chat/);
+    await choose(page, /Close the message/);
     await page.getByRole("button", { name: "Back" }).click();
     await expect(page.locator("details#hint")).not.toHaveAttribute("open", "");
-    await choose(page, /Inspect what triggered/);
+    await choose(page, /Message the security team/);
     await expect(page.locator("details#hint")).not.toHaveAttribute("open", "");
   });
 
   test("a hint resets to collapsed when going back to a step", async ({ page }) => {
     await page.getByText("Need a hint?").click();
-    await choose(page, /Inspect what triggered/);
+    await choose(page, /Message the security team/);
     await page.getByRole("link", { name: "Back" }).click();
     await expect(page.locator("details#hint")).not.toHaveAttribute("open", "");
   });
@@ -60,7 +60,7 @@ test.describe("Hints", () => {
 
   test("the placeholder hint on every step has no axe violations when open", async ({ page }) => {
     const advance = [
-      /Inspect what triggered/,
+      /Message the security team/,
       /Use the unattended ID badge/,
       { code: "101074" },
       /Switch the display to high contrast/,
