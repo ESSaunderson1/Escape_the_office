@@ -34,9 +34,18 @@ test.describe("What did we learn page", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("What did we learn?");
     await expect(page.locator("main").getByRole("heading", { level: 2 })).toHaveCount(6);
 
-    await page.getByRole("link", { name: "Back to the end of the game" }).click();
+    await page.getByRole("link", { name: "Back to the end of the game" }).first().click();
     await expect(page).toHaveURL(/#step_win$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Escape Room Complete: Systems Restored");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("You escaped the office");
+  });
+
+  test("repeats the way back at the bottom of the long page", async ({ page }) => {
+    await page.goto("/learned.html");
+    const bottom = page.locator("#back-bottom");
+    await expect(bottom).toHaveText("Back to the end of the game");
+    await bottom.scrollIntoViewIfNeeded();
+    await bottom.click();
+    await expect(page).toHaveURL(/index\.html#step_win$/);
   });
 
   test("still shows when visited directly", async ({ page }) => {
@@ -56,7 +65,7 @@ test.describe("What did we learn page", () => {
     await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
-    await page.getByRole("link", { name: "Back to the end of the game" }).focus();
-    await expect(page.getByRole("link", { name: "Back to the end of the game" })).toBeFocused();
+    await page.getByRole("link", { name: "Back to the end of the game" }).first().focus();
+    await expect(page.getByRole("link", { name: "Back to the end of the game" }).first()).toBeFocused();
   });
 });

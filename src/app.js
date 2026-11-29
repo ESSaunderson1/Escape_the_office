@@ -111,7 +111,7 @@ function renderEnding(ending) {
     goTo(START_ID);
   });
 
-  gameEl.replaceChildren(heading, feedbackRegion(), el("p", "govuk-body", ending.laptopPrompt), button);
+  gameEl.replaceChildren(heading, feedbackRegion(), ...[].concat(ending.laptopPrompt).map((text) => el("p", "govuk-body", text)), button);
   if (ending.congratulations) {
     gameEl.insertBefore(el("h2", "govuk-heading-m", ending.congratulationsHeading), button);
     gameEl.insertBefore(el("p", "govuk-body", ending.congratulations), button);

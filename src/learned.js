@@ -37,6 +37,12 @@ async function init() {
         nodes.push(paragraph);
       }
     }
+    const bottom = el("p", "govuk-body");
+    const bottomLink = el("a", "govuk-link", learned.backLabel);
+    bottomLink.href = "index.html#step_win";
+    bottomLink.id = "back-bottom";
+    bottom.append(bottomLink);
+    nodes.push(bottom);
     container.replaceChildren(...nodes);
   } catch (error) {
     errorEl.textContent = `Could not load this page (${error.message}). Open this page using a local web server.`;
