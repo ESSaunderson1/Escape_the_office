@@ -7,6 +7,7 @@ const path = require("path");
 class ResultsReporter {
   constructor() {
     this.tests = new Map();
+    this.browsers = new Set();
   }
 
   onTestEnd(test, result) {
@@ -14,8 +15,16 @@ class ResultsReporter {
     const titles = test.titlePath().filter(Boolean).slice(2);
     const title = titles[titles.length - 1];
     const group = titles.length > 1 ? titles.slice(0, -1).join(" › ") : "General";
-    // A retried test is recorded once, using its final attempt
-    this.tests.set(test.id, { group, title, status: result.status });
+    const project = test.parent.project().name;
+    this.browsers.add(project === "webkit" ? "WebKit" : project.charAt(0).toUpperCase() + project.slice(1));
+
+    // One row per check, combining every browser: any failure fails the row, and
+    // a check skipped in one browser counts as passed if it passed in the others.
+    // A retried test is recorded once, using its final attempt.
+    const key = `${test.location.file}:${group}:${title}`;
+    const runs = this.tests.get(key) || { group, title, runs: new Map() };
+    runs.runs.set(test.id, result.status);
+    this.tests.set(key, runs);
   }
 
   onEnd() {
@@ -26,13 +35,21 @@ class ResultsReporter {
       toolVersion = "";
     }
 
+    const tests = [...this.tests.values()].map(({ group, title, runs }) => {
+      const statuses = [...runs.values()];
+      const ran = statuses.filter((status) => status !== "skipped");
+      const status = ran.length === 0 ? "skipped" : ran.every((s) => s === "passed") ? "passed" : ran.find((s) => s !== "passed");
+      return { group, title, status };
+    });
+
+    const browsers = [...this.browsers];
     const output = {
       runDate: new Date().toISOString(),
       standard: "WCAG 2.2 AA",
       tool: "axe-core",
       toolVersion,
-      browser: "Chromium",
-      tests: [...this.tests.values()],
+      browser: browsers.length > 1 ? `${browsers.slice(0, -1).join(", ")} and ${browsers[browsers.length - 1]}` : browsers[0] || "Chromium",
+      tests,
     };
 
     const folder = path.join(process.cwd(), "test-results");

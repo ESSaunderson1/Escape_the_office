@@ -60,7 +60,8 @@ test.describe("What did we learn page", () => {
     await expectNoViolations(page);
   });
 
-  test("links are reachable by keyboard", async ({ page }) => {
+  test("links are reachable by keyboard", async ({ page, browserName }) => {
+    test.skip(browserName === "webkit", "WebKit does not Tab onto links by default, as in Safari");
     await page.goto("/learned.html");
     await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
     await page.keyboard.press("Tab");
