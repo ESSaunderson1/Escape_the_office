@@ -9,6 +9,18 @@ A DfE-themed cyber security and accessibility escape room, built with plain HTML
 
 Players work through a branching interactive adventure focused on cyber security, physical security and accessibility.
 
+Six steps: a phishing link, an unattended badge, a leaked secret in public code, low-contrast text, an issue report, and checking who you are talking to. Each step has a hint, a way to try again and a way to lose.
+
+## Editing the content
+
+All text lives in `data/game.json`: the Start page, each step with its options and feedback, the Game Over and win pages, the certificate and the learned page. Change the wording there and run the tests. Some tests check exact wording, so update them to match.
+
+## Accessibility
+
+Every page is tested with axe-core against WCAG 2.2 AA. A summary is built into `accessibility.html` from the last test run.
+
+This is automated testing only. The game has not had screen reader, keyboard-only or user testing, so there is no accessibility statement and no claim of full compliance. There is no route yet for reporting accessibility problems.
+
 ## Run it locally
 
 The game loads `data/game.json`, so it needs a web server (opening the file directly will not work).
@@ -22,7 +34,7 @@ Then open http://localhost:8080. All the game content lives in `data/game.json`.
 
 ## Test and build
 
-- `npm test` runs the Playwright and axe-core tests (Chromium) and records the results.
+- `npm test` runs the Playwright and axe-core tests (Chromium only for now, Firefox and WebKit are still to do) and records the results.
 - `npm run page` builds `accessibility.html` from the last test run.
 - `npm run build` creates `dist/`, the folder that gets deployed.
 

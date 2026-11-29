@@ -39,7 +39,7 @@ function renderOverall(tests) {
     return '<strong class="govuk-tag govuk-tag--grey">No results</strong>';
   }
   if (failed.length === 0) {
-    return `<strong class="govuk-tag govuk-tag--green">All ${tests.length} checks passed</strong>`;
+    return `All ${tests.length} automated checks passed. This does not mean the game is accessible.`;
   }
   return `<strong class="govuk-tag govuk-tag--red">${failed.length} of ${tests.length} checks failed</strong>`;
 }
@@ -157,7 +157,7 @@ function renderPage({ results, exclusions, basePath = "./" }) {
         <h1 class="govuk-heading-xl">Accessibility testing summary</h1>
 
         <div class="govuk-inset-text">
-          This is a summary of automated accessibility testing. It is not a formal accessibility statement.
+          <strong>This is NOT an accessibility statement.</strong> It is a summary of automated accessibility testing.
         </div>
 
         <dl class="govuk-summary-list">
@@ -199,7 +199,7 @@ function renderPage({ results, exclusions, basePath = "./" }) {
             <ul class="govuk-footer__inline-list">
               <li class="govuk-footer__inline-list-item">
                 <a class="govuk-footer__link" href="${basePath}accessibility.html" target="_blank">
-                  Accessibility <span class="govuk-visually-hidden">statement opens in new tab</span>
+                  Accessibility testing summary <span class="govuk-visually-hidden">opens in new tab</span>
                 </a>
               </li>
             </ul>
