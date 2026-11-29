@@ -43,7 +43,7 @@ test.describe("Accessibility page", () => {
     expect(pageErrors).toEqual([]);
 
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Accessibility testing summary");
-    await expect(page.getByText("not a formal accessibility statement")).toBeVisible();
+    await expect(page.getByText("This is NOT an accessibility statement.")).toBeVisible();
     await expect(page.getByText("1 of 2 checks failed")).toBeVisible();
     await expect(page.getByRole("row", { name: /Step 4.*Failed/ })).toBeVisible();
 
